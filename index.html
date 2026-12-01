@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="zh-CN" class="lang-zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>111A Night Lamp Schematic</title>
+<meta name="description" content="Interactive bilingual (Chinese/English) schematic of a UC Berkeley Physics 111A final project, the Adaptive Spectrum Night Lamp, with animated current flow.">
+<style>
+:root{--bg:#F4F2EC; --panel:#FFFFFF; --ink:#1D1F21; --muted:#5A5F66; --rule:#D9D5CB; --wire:#26292C;
+  --note:#5F646B; --hit:rgba(47,111,214,.10); --sel:rgba(47,111,214,.18); --flow:#1677E5;
+  --ledoff:#FFFFFF; --pcb:#2E7D4F; --dome:#F7F7F2; --badge-on:#1C7C3C; --badge-off:#A13A3A; --alert:#C42F2F;
+  --m1:#A9580A; --m2:#2459B8; --m3:#A8378F; --m4:#23803D; --m5:#C42F2F; --m6:#0B7A8A;}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#121416; --panel:#1B1E21; --ink:#E6E8EA; --muted:#A9AFB5; --rule:#30353A; --wire:#D6DADE;
+  --note:#AEB3BA; --hit:rgba(134,180,240,.10); --sel:rgba(134,180,240,.22); --ledoff:#1B1E21; --flow:#4DA6FF;
+  --pcb:#2E6B49; --dome:#DADAD2; --badge-on:#5FD08A; --badge-off:#F59A9A; --alert:#FF8A8A;
+  --m1:#F0A24F; --m2:#8AB2F5; --m3:#EE8FDE; --m4:#6AD58A; --m5:#FF8A8A; --m6:#5FD3E4; color-scheme:dark;} }
+:root[data-theme="dark"]{--bg:#121416; --panel:#1B1E21; --ink:#E6E8EA; --muted:#A9AFB5; --rule:#30353A; --wire:#D6DADE;
+  --note:#AEB3BA; --hit:rgba(134,180,240,.10); --sel:rgba(134,180,240,.22); --ledoff:#1B1E21; --flow:#4DA6FF;
+  --pcb:#2E6B49; --dome:#DADAD2; --badge-on:#5FD08A; --badge-off:#F59A9A; --alert:#FF8A8A;
+  --m1:#F0A24F; --m2:#8AB2F5; --m3:#EE8FDE; --m4:#6AD58A; --m5:#FF8A8A; --m6:#5FD3E4; color-scheme:dark;}
+.lang-zh .en, .lang-en .zh{display:none}
+.lang-en body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif}
+.grp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.noflow .flow{display:none}
+@media (prefers-reduced-motion: reduce){ .flow.on, .flow.weak.on{animation:none} }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;line-height:1.6}
+header,.bar,.wrap,section.tbl,footer{max-width:1760px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{padding-top:20px;padding-bottom:4px}
+.toprow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:22px 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0;max-width:1100px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:10px;padding-bottom:10px;font-size:14px;position:sticky;top:0;background:var(--bg);z-index:4}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.legend{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.legend i{flex:none;display:inline-block;width:27px;height:6px;background:radial-gradient(circle,var(--flow) 2.6px,transparent 3px) 0 0/9px 6px repeat-x}
+.fig{background:var(--panel);border:1px solid var(--rule);border-radius:12px;overflow:auto}
+.fig svg{display:block;width:100%;min-width:1300px;height:auto}
+.fig.big svg{min-width:2300px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+aside{position:fixed;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));max-height:min(62vh,600px);overflow:auto;
+  background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:12px 16px;font-size:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);z-index:5}
+aside .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+aside button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}
+aside.min{width:auto;max-height:none}
+aside.min .pbody{display:none}
+aside h3{font-size:16px;margin:6px 0}
+aside .src{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+aside dt{font-weight:700;margin-top:8px}
+aside dd{margin:2px 0 0}
+#state{margin:8px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+#state ul{padding-left:18px;margin:4px 0 0}
+#state li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--rule);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--bg)}
+.tablewrap{overflow-x:auto}
+footer{padding-top:8px;padding-bottom:140px;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+
+.w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.w.thin{stroke-width:1.4}
+.w.thick{stroke-width:3}
+.w.dash{stroke-dasharray:3 3}
+.w.link{stroke-width:2.6}
+.nofill{fill:none}
+.fill{fill:var(--wire)}
+.dot{fill:var(--wire)}
+.pin-o{fill:var(--panel);stroke:var(--wire);stroke-width:1.6}
+.body{fill:none;stroke:var(--wire);stroke-width:1.6}
+.mod{fill:none;stroke:var(--m);stroke-width:2.4}
+.zone{fill:var(--m);fill-opacity:.06;stroke:var(--m);stroke-opacity:.35;stroke-width:1.2}
+.mtitle{fill:var(--m);font-size:17px;font-weight:700}
+.ztag{fill:var(--m);font-size:15px;font-weight:700}
+.msub{fill:var(--muted);font-size:13px}
+.t,.lbl{fill:var(--ink);font-size:13px}
+.lbl{font-weight:600}
+.val{fill:var(--ink);font-size:13px}
+.pin{fill:var(--muted);font-size:12px}
+.rail{fill:var(--ink);font-size:13px;font-weight:700}
+.node{fill:var(--alert);font-size:15px;font-weight:700}
+.nodev{fill:var(--muted);font-size:12.5px}
+.note{fill:var(--note);font-size:13px}
+.small{fill:var(--muted);font-size:12.5px}
+.logic{fill:var(--ink);font-size:13px}
+.plus{fill:var(--alert);font-size:13px;font-weight:700}
+.star{fill:var(--alert);font-size:18px;font-weight:700}
+.col{font-size:14px;font-weight:700}
+.notebox{fill:var(--bg);stroke:var(--rule)}
+.pcb{fill:var(--pcb);opacity:.25;stroke:var(--pcb);stroke-width:1.5;stroke-dasharray:3 3}
+.dome{fill:var(--dome);stroke:var(--wire);stroke-width:1.2}
+.badge{font-size:12px;font-weight:700}
+.badge.on{fill:var(--badge-on)} .badge.off{fill:var(--badge-off)}
+.ledbody{fill:var(--ledoff);stroke:var(--wire);stroke-width:1.6;transition:fill .25s}
+.ledbody.on{fill:var(--c)}
+.halo{fill:var(--c);opacity:0;transition:opacity .25s}
+.halo.on{opacity:.35}
+.halo.fade,.ledbody.fade{transition:opacity 3s linear, fill 3s linear}
+.flow{fill:none;stroke:var(--flow);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0.1 13;
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.flow.on{opacity:.95;animation:flow .75s linear infinite}
+.flow.weak{stroke-width:3.4;stroke-dasharray:0.1 25}
+.flow.weak.on{opacity:.8;animation:flowweak 2.4s linear infinite}
+.flow.on.fadeout{transition:opacity 3s linear;opacity:0}
+@keyframes flow{to{stroke-dashoffset:-26.2}}
+@keyframes flowweak{to{stroke-dashoffset:-25.1}}
+.part{cursor:pointer;outline:none}
+.part .hit{fill:transparent}
+.part:hover .hit,.part:focus-visible .hit{fill:var(--hit)}
+.part.sel .hit{fill:var(--sel)}
+</style></head>
+<body>
+<header>
+<div class="toprow"><h1><span class="zh">111A Adaptive Spectrum Night Lamp · 完整电路图</span><span class="en">111A Adaptive Spectrum Night Lamp · Full Schematic</span></h1>
+<span class="seg" aria-label="Language"><button data-k="lang" data-v="zh" aria-pressed="true">中文</button><button data-k="lang" data-v="en" aria-pressed="false">English</button></span></div>
+<p class="sub"><span class="zh">UC Berkeley Physics 111A（电子仪器实验课）期末项目，Michael An 和 Jason Lei 制作，2025-12-11 展示。按期末展示里的原理图重画（部分手绘，全部有手写标注）：实线是原图画了的，虚线是原图没画清、按推断补的。点任何元件看它长什么样、在电路里干什么；用下面的开关看电流怎么走。</span><span class="en">Final project for UC Berkeley Physics 111A (the electronics instrumentation lab) by Michael An and Jason Lei, demoed 2025-12-11. Redrawn from the schematics in the final presentation (partly hand-drawn, all hand-annotated): solid lines are drawn on the slides, dashed lines are inferred where the slides are unclear. Click any part to see what it looks like and what it does; use the switches below to watch the current.</span></p>
+</header>
+<div class="bar">
+  <span class="grp"><span><span class="zh">环境光</span><span class="en">Ambient light</span></span><span class="seg"><button data-k="light" data-v="bright" aria-pressed="false"><span class="zh">亮</span><span class="en">Bright</span></button><button data-k="light" data-v="dark" aria-pressed="true"><span class="zh">暗</span><span class="en">Dark</span></button></span></span>
+  <span class="grp"><span><span class="zh">有人移动</span><span class="en">Motion</span></span><span class="seg"><button data-k="motion" data-v="0" aria-pressed="true"><span class="zh">没有</span><span class="en">None</span></button><button data-k="motion" data-v="1" aria-pressed="false"><span class="zh">有</span><span class="en">Yes</span></button></span></span>
+  <span class="grp"><span><span class="zh">RGB 动画</span><span class="en">RGB animation</span></span><span class="seg"><button data-k="rgb" data-v="1" aria-pressed="true"><span class="zh">播放</span><span class="en">Play</span></button><button data-k="rgb" data-v="0" aria-pressed="false"><span class="zh">暂停</span><span class="en">Pause</span></button></span></span>
+  <span class="grp"><span><span class="zh">电流动画</span><span class="en">Current flow</span></span><span class="seg"><button data-k="flow" data-v="1" aria-pressed="true"><span class="zh">开</span><span class="en">On</span></button><button data-k="flow" data-v="0" aria-pressed="false"><span class="zh">关</span><span class="en">Off</span></button></span></span>
+  <span class="legend"><i></i><span class="zh">蓝点 = 电流（常规电流方向：从 + 流向地；电子实际反方向走）。稀疏的蓝点 = 很小的电流。</span><span class="en">Blue dots = current (conventional direction, + to ground; electrons actually move the other way). Sparse dots = a tiny current.</span></span>
+</div>
+<div class="wrap">
+<h2><span class="zh">一、六个模块（按展示原图分开画）</span><span class="en">1. The six modules (drawn separately, as on the slides)</span></h2>
+<div class="fig"><svg viewBox="0 0 1700 1290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six modules"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker>
+<marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker>
+</defs>
+<rect class="mod" x="30" y="40" width="560" height="520" rx="10" style="--m:var(--m1)"/>
+<text class="mtitle zh" x="44" y="66" text-anchor="start" style="--m:var(--m1)">模块 1 · 光控（Mode 1）</text>
+<text class="mtitle en" x="44" y="66" text-anchor="start" style="--m:var(--m1)">Module 1 · light sensor (Mode 1)</text>
+<text class="msub zh" x="44" y="86" text-anchor="start">天暗 → 白灯亮；天亮 → 白灯灭（第 9 页）</text>
+<text class="msub en" x="44" y="86" text-anchor="start">Dark → white LEDs on; bright → off (slide 9)</text>
+<polygon class="fill" points="63,124 77,124 70,113"/>
+<text class="rail" x="70" y="108" text-anchor="middle">3 V</text>
+<polyline class="w" points="70,122 70,130 550,130"/>
+<g class="part" data-id="m1_pt" tabindex="0" role="button" aria-label="模块 1 光敏三极管 PT1 · LTR-3208E / Module 1 phototransistor PT1 · LTR-3208E">
+<rect class="hit" x="70" y="240" width="95" height="100" rx="6"/>
+<circle class="body" cx="125" cy="290" r="22"/>
+<line class="w thick" x1="117" y1="276" x2="117" y2="304"/>
+<line class="w" x1="117" y1="283" x2="137" y2="270"/>
+<line class="w" x1="117" y1="297" x2="137" y2="310"/>
+<polyline class="w" points="137,270 137,250"/>
+<polyline class="w" points="137,310 137,330"/>
+<polygon class="fill" points="137,310 126,309 132,301"/>
+<line class="w thin" x1="79" y1="264" x2="99" y2="276" marker-end="url(#arrs)"/>
+<line class="w thin" x1="79" y1="276" x2="99" y2="288" marker-end="url(#arrs)"/>
+<text class="pin" x="141" y="263" text-anchor="start">C</text>
+<text class="pin" x="141" y="327" text-anchor="start">E</text>
+<text class="badge" data-q="m1_pt" x="153" y="312"></text>
+</g>
+<text class="lbl" x="42" y="342" text-anchor="start">PT1</text>
+<text class="lbl" x="42" y="359" text-anchor="start">LTR-3208E</text>
+<polyline class="w" points="137,250 137,130"/>
+<circle class="dot" cx="137" cy="130" r="3.6"/>
+<polyline class="w" points="137,330 137,400 215,400"/>
+<circle class="dot" cx="180" cy="400" r="3.6"/>
+<text class="node" x="90" y="425" text-anchor="start">node B</text>
+<text class="nodev" data-node="B" x="90" y="442"></text>
+<g class="part" data-id="m1_r5k" tabindex="0" role="button" aria-label="模块 1 上拉电阻 5 kΩ / Module 1 · 5 kΩ pull-up">
+<rect class="hit" x="235" y="175" width="65" height="95" rx="6"/>
+<polyline class="w" points="257,130 257,190"/>
+<polyline class="w" points="257,190 265,195.41666666666666 249,206.25 265,217.08333333333334 249,227.91666666666669 265,238.75 249,249.58333333333334 257,255"/>
+</g>
+<circle class="dot" cx="257" cy="130" r="3.6"/>
+<text class="val" x="270" y="228" text-anchor="start">5 kΩ</text>
+<polyline class="w" points="257,255 257,360"/>
+<g class="part" data-id="m1_q1" tabindex="0" role="button" aria-label="模块 1 第 1 颗 · MJE340（NPN） / Module 1 · 1st transistor · MJE340 (NPN)">
+<rect class="hit" x="210" y="355" width="150" height="90" rx="6"/>
+<circle class="body" cx="245" cy="400" r="22"/>
+<line class="w thick" x1="237" y1="386" x2="237" y2="414"/>
+<line class="w" x1="237" y1="393" x2="257" y2="380"/>
+<line class="w" x1="237" y1="407" x2="257" y2="420"/>
+<polyline class="w" points="257,380 257,360"/>
+<polyline class="w" points="257,420 257,440"/>
+<polygon class="fill" points="257,420 246,419 252,411"/>
+<polyline class="w" points="215,400 237,400"/>
+<text class="pin" x="218" y="395" text-anchor="end">B</text>
+<text class="pin" x="261" y="373" text-anchor="start">C</text>
+<text class="pin" x="261" y="437" text-anchor="start">E</text>
+<text class="lbl zh" x="273" y="404" text-anchor="start">第1颗 MJE340</text>
+<text class="lbl en" x="273" y="404" text-anchor="start">1st MJE340</text>
+<text class="badge" data-q="m1_q1" x="273" y="422"></text>
+</g>
+<polyline class="w" points="257,440 257,448"/>
+<line class="w" x1="243" y1="448" x2="271" y2="448"/>
+<line class="w" x1="248" y1="453" x2="266" y2="453"/>
+<line class="w" x1="253" y1="458" x2="261" y2="458"/>
+<circle class="dot" cx="257" cy="340" r="3.6"/>
+<polyline class="w" points="257,340 360,340"/>
+<g class="part" data-id="m1_q2" tabindex="0" role="button" aria-label="模块 1 第 2 颗 · MJE340（NPN） / Module 1 · 2nd transistor · MJE340 (NPN)">
+<rect class="hit" x="355" y="310" width="155" height="70" rx="6"/>
+<circle class="body" cx="390" cy="340" r="22"/>
+<line class="w thick" x1="382" y1="326" x2="382" y2="354"/>
+<line class="w" x1="382" y1="333" x2="402" y2="320"/>
+<line class="w" x1="382" y1="347" x2="402" y2="360"/>
+<polyline class="w" points="402,320 402,300"/>
+<polyline class="w" points="402,360 402,380"/>
+<polygon class="fill" points="402,360 391,359 397,351"/>
+<polyline class="w" points="360,340 382,340"/>
+<text class="pin" x="363" y="335" text-anchor="end">B</text>
+<text class="pin" x="406" y="313" text-anchor="start">C</text>
+<text class="pin" x="406" y="377" text-anchor="start">E</text>
+<text class="lbl zh" x="418" y="344" text-anchor="start">第2颗 MJE340</text>
+<text class="lbl en" x="418" y="344" text-anchor="start">2nd MJE340</text>
+<text class="badge" data-q="m1_q2" x="418" y="362"></text>
+</g>
+<polyline class="w" points="402,380 402,388"/>
+<line class="w" x1="388" y1="388" x2="416" y2="388"/>
+<line class="w" x1="393" y1="393" x2="411" y2="393"/>
+<line class="w" x1="398" y1="398" x2="406" y2="398"/>
+<circle class="dot" cx="480" cy="130" r="3.6"/>
+<g class="part" data-id="m1_r50" tabindex="0" role="button" aria-label="模块 1 限流电阻 50 Ω ×2 / Module 1 · 50 Ω resistors ×2">
+<rect class="hit" x="466" y="135" width="28" height="53" rx="6"/>
+<polyline class="w" points="480,130 480,140"/>
+<polyline class="w" points="480,140 488,143.75 472,151.25 488,158.75 472,166.25 488,173.75 472,181.25 480,185"/>
+</g>
+<text class="val" x="468" y="168" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m1_led" tabindex="0" role="button" aria-label="模块 1 白灯 ×2 / Module 1 · white LEDs ×2">
+<rect class="hit" x="462" y="190" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m1w" cx="480" cy="215.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m1w" style="--c:#F4D35E" points="470,207.0 490,207.0 480,223.0"/>
+<line class="w" x1="470" y1="223.0" x2="490" y2="223.0"/>
+<polyline class="w" points="480,185 480,207.0"/>
+<polyline class="w" points="480,223.0 480,245"/>
+<line class="w thin" x1="493" y1="209.0" x2="504" y2="201.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="493" y1="217.0" x2="504" y2="209.0" marker-end="url(#arrs)"/>
+</g>
+<g class="part" data-id="m1_r50" tabindex="0" role="button" aria-label="模块 1 限流电阻 50 Ω ×2 / Module 1 · 50 Ω resistors ×2">
+<rect class="hit" x="536" y="135" width="28" height="53" rx="6"/>
+<polyline class="w" points="550,130 550,140"/>
+<polyline class="w" points="550,140 558,143.75 542,151.25 558,158.75 542,166.25 558,173.75 542,181.25 550,185"/>
+</g>
+<text class="val" x="538" y="168" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m1_led" tabindex="0" role="button" aria-label="模块 1 白灯 ×2 / Module 1 · white LEDs ×2">
+<rect class="hit" x="532" y="190" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m1w" cx="550" cy="215.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m1w" style="--c:#F4D35E" points="540,207.0 560,207.0 550,223.0"/>
+<line class="w" x1="540" y1="223.0" x2="560" y2="223.0"/>
+<polyline class="w" points="550,185 550,207.0"/>
+<polyline class="w" points="550,223.0 550,245"/>
+<line class="w thin" x1="563" y1="209.0" x2="574" y2="201.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="563" y1="217.0" x2="574" y2="209.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="462" y="220" text-anchor="end">白灯 ×2</text>
+<text class="lbl en" x="462" y="220" text-anchor="end">white ×2</text>
+<polyline class="w" points="550,245 402,245 402,252"/>
+<circle class="dot" cx="480" cy="245" r="3.6"/>
+<g class="part" data-id="m1_pot" tabindex="0" role="button" aria-label="模块 1 亮度电位器 / Module 1 · brightness pot">
+<rect class="hit" x="382" y="248" width="43" height="38" rx="6"/>
+<polyline class="w dash" points="402,252 410,254.5 394,259.5 410,264.5 394,269.5 410,274.5 394,279.5 402,282"/>
+<line class="w dash" x1="388" y1="280" x2="418" y2="253" marker-end="url(#arr)"/>
+</g>
+<polyline class="w" points="402,282 402,300"/>
+<text class="note zh" x="426" y="268" text-anchor="start">亮度电位器</text>
+<text class="note en" x="426" y="268" text-anchor="start">brightness pot</text>
+<text class="note zh" x="426" y="284" text-anchor="start">（推断串在这里）</text>
+<text class="note en" x="426" y="284" text-anchor="start">(inferred, in series)</text>
+<circle class="dot" cx="402" cy="290" r="3.6"/>
+<text class="node" x="392" y="308" text-anchor="end">node A</text>
+<text class="nodev" data-node="A" x="346" y="326" text-anchor="end"></text>
+<text class="logic zh" x="205" y="526" text-anchor="start">亮：光电流 → 第 1 颗导通 → 第 2 颗截止 → 白灯灭</text>
+<text class="logic en" x="205" y="526" text-anchor="start">Bright: photocurrent → 1st on → 2nd off → white off</text>
+<text class="logic zh" x="205" y="546" text-anchor="start">暗：第 1 颗截止 → 5 kΩ 的电流流进第 2 颗 → 白灯亮</text>
+<text class="logic en" x="205" y="546" text-anchor="start">Dark: 1st off → 5 kΩ current into the 2nd → white on</text>
+<rect class="mod" x="610" y="40" width="560" height="520" rx="10" style="--m:var(--m2)"/>
+<text class="mtitle zh" x="624" y="66" text-anchor="start" style="--m:var(--m2)">模块 2 · 光控（Mode 2）</text>
+<text class="mtitle en" x="624" y="66" text-anchor="start" style="--m:var(--m2)">Module 2 · light sensor (Mode 2)</text>
+<text class="msub zh" x="624" y="86" text-anchor="start">天亮 → 红灯亮；天暗 → 红灯灭（第 9 页）</text>
+<text class="msub en" x="624" y="86" text-anchor="start">Bright → red LEDs on; dark → off (slide 9)</text>
+<polygon class="fill" points="643,124 657,124 650,113"/>
+<text class="rail" x="650" y="108" text-anchor="middle">3 V</text>
+<polyline class="w" points="650,122 650,130 1130,130"/>
+<g class="part" data-id="m2_pt" tabindex="0" role="button" aria-label="模块 2 光敏三极管 PT2 · LTR-3208E / Module 2 phototransistor PT2 · LTR-3208E">
+<rect class="hit" x="650" y="240" width="95" height="100" rx="6"/>
+<circle class="body" cx="705" cy="290" r="22"/>
+<line class="w thick" x1="697" y1="276" x2="697" y2="304"/>
+<line class="w" x1="697" y1="283" x2="717" y2="270"/>
+<line class="w" x1="697" y1="297" x2="717" y2="310"/>
+<polyline class="w" points="717,270 717,250"/>
+<polyline class="w" points="717,310 717,330"/>
+<polygon class="fill" points="717,310 706,309 712,301"/>
+<line class="w thin" x1="659" y1="264" x2="679" y2="276" marker-end="url(#arrs)"/>
+<line class="w thin" x1="659" y1="276" x2="679" y2="288" marker-end="url(#arrs)"/>
+<text class="pin" x="721" y="263" text-anchor="start">C</text>
+<text class="pin" x="721" y="327" text-anchor="start">E</text>
+<text class="badge" data-q="m2_pt" x="733" y="312"></text>
+</g>
+<text class="lbl" x="622" y="342" text-anchor="start">PT2</text>
+<text class="lbl" x="622" y="359" text-anchor="start">LTR-3208E</text>
+<polyline class="w" points="717,250 717,130"/>
+<circle class="dot" cx="717" cy="130" r="3.6"/>
+<polyline class="w" points="717,330 717,400 795,400"/>
+<g class="part" data-id="m2_r5k" tabindex="0" role="button" aria-label="模块 2 上拉电阻 5 kΩ / Module 2 · 5 kΩ pull-up">
+<rect class="hit" x="815" y="175" width="65" height="95" rx="6"/>
+<polyline class="w" points="837,130 837,190"/>
+<polyline class="w" points="837,190 845,195.41666666666666 829,206.25 845,217.08333333333334 829,227.91666666666669 845,238.75 829,249.58333333333334 837,255"/>
+</g>
+<circle class="dot" cx="837" cy="130" r="3.6"/>
+<text class="val" x="850" y="228" text-anchor="start">5 kΩ</text>
+<polyline class="w" points="837,255 837,360"/>
+<g class="part" data-id="m2_q3" tabindex="0" role="button" aria-label="模块 2 第 1 颗 · 2N2219A（NPN） / Module 2 · 1st transistor · 2N2219A (NPN)">
+<rect class="hit" x="790" y="355" width="165" height="90" rx="6"/>
+<circle class="body" cx="825" cy="400" r="22"/>
+<line class="w thick" x1="817" y1="386" x2="817" y2="414"/>
+<line class="w" x1="817" y1="393" x2="837" y2="380"/>
+<line class="w" x1="817" y1="407" x2="837" y2="420"/>
+<polyline class="w" points="837,380 837,360"/>
+<polyline class="w" points="837,420 837,440"/>
+<polygon class="fill" points="837,420 826,419 832,411"/>
+<polyline class="w" points="795,400 817,400"/>
+<text class="pin" x="798" y="395" text-anchor="end">B</text>
+<text class="pin" x="841" y="373" text-anchor="start">C</text>
+<text class="pin" x="841" y="437" text-anchor="start">E</text>
+<text class="lbl zh" x="853" y="404" text-anchor="start">第1颗 2N2219A</text>
+<text class="lbl en" x="853" y="404" text-anchor="start">1st 2N2219A</text>
+<text class="badge" data-q="m2_q3" x="853" y="422"></text>
+</g>
+<polyline class="w" points="837,440 837,448"/>
+<line class="w" x1="823" y1="448" x2="851" y2="448"/>
+<line class="w" x1="828" y1="453" x2="846" y2="453"/>
+<line class="w" x1="833" y1="458" x2="841" y2="458"/>
+<circle class="dot" cx="837" cy="340" r="3.6"/>
+<polyline class="w" points="837,340 940,340"/>
+<g class="part" data-id="m2_q4" tabindex="0" role="button" aria-label="模块 2 第 2 颗 · 2N2905A（PNP） / Module 2 · 2nd transistor · 2N2905A (PNP)">
+<rect class="hit" x="935" y="310" width="220" height="70" rx="6"/>
+<circle class="body" cx="970" cy="340" r="22"/>
+<line class="w thick" x1="962" y1="326" x2="962" y2="354"/>
+<line class="w" x1="962" y1="333" x2="982" y2="320"/>
+<line class="w" x1="962" y1="347" x2="982" y2="360"/>
+<polyline class="w" points="982,320 982,300"/>
+<polyline class="w" points="982,360 982,380"/>
+<polygon class="fill" points="964,332 972,323 975,331"/>
+<polyline class="w" points="940,340 962,340"/>
+<text class="pin" x="943" y="335" text-anchor="end">B</text>
+<text class="pin" x="986" y="313" text-anchor="start">E</text>
+<text class="pin" x="986" y="377" text-anchor="start">C</text>
+<text class="lbl zh" x="998" y="344" text-anchor="start">第2颗 2N2905A（PNP）</text>
+<text class="lbl en" x="998" y="344" text-anchor="start">2nd 2N2905A (PNP)</text>
+<text class="badge" data-q="m2_q4" x="998" y="362"></text>
+</g>
+<polyline class="w" points="982,380 982,388"/>
+<line class="w" x1="968" y1="388" x2="996" y2="388"/>
+<line class="w" x1="973" y1="393" x2="991" y2="393"/>
+<line class="w" x1="978" y1="398" x2="986" y2="398"/>
+<circle class="dot" cx="1060" cy="130" r="3.6"/>
+<g class="part" data-id="m2_r50" tabindex="0" role="button" aria-label="模块 2 限流电阻 50 Ω ×2 / Module 2 · 50 Ω resistors ×2">
+<rect class="hit" x="1046" y="135" width="28" height="53" rx="6"/>
+<polyline class="w" points="1060,130 1060,140"/>
+<polyline class="w" points="1060,140 1068,143.75 1052,151.25 1068,158.75 1052,166.25 1068,173.75 1052,181.25 1060,185"/>
+</g>
+<text class="val" x="1048" y="168" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m2_led" tabindex="0" role="button" aria-label="模块 2 红灯 ×2（“BIG RED”） / Module 2 · red LEDs ×2 (“BIG RED”)">
+<rect class="hit" x="1042" y="190" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m2r" cx="1060" cy="215.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m2r" style="--c:#E5484D" points="1050,207.0 1070,207.0 1060,223.0"/>
+<line class="w" x1="1050" y1="223.0" x2="1070" y2="223.0"/>
+<polyline class="w" points="1060,185 1060,207.0"/>
+<polyline class="w" points="1060,223.0 1060,245"/>
+<line class="w thin" x1="1073" y1="209.0" x2="1084" y2="201.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1073" y1="217.0" x2="1084" y2="209.0" marker-end="url(#arrs)"/>
+</g>
+<g class="part" data-id="m2_r50" tabindex="0" role="button" aria-label="模块 2 限流电阻 50 Ω ×2 / Module 2 · 50 Ω resistors ×2">
+<rect class="hit" x="1116" y="135" width="28" height="53" rx="6"/>
+<polyline class="w" points="1130,130 1130,140"/>
+<polyline class="w" points="1130,140 1138,143.75 1122,151.25 1138,158.75 1122,166.25 1138,173.75 1122,181.25 1130,185"/>
+</g>
+<text class="val" x="1118" y="168" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m2_led" tabindex="0" role="button" aria-label="模块 2 红灯 ×2（“BIG RED”） / Module 2 · red LEDs ×2 (“BIG RED”)">
+<rect class="hit" x="1112" y="190" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m2r" cx="1130" cy="215.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m2r" style="--c:#E5484D" points="1120,207.0 1140,207.0 1130,223.0"/>
+<line class="w" x1="1120" y1="223.0" x2="1140" y2="223.0"/>
+<polyline class="w" points="1130,185 1130,207.0"/>
+<polyline class="w" points="1130,223.0 1130,245"/>
+<line class="w thin" x1="1143" y1="209.0" x2="1154" y2="201.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1143" y1="217.0" x2="1154" y2="209.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="1042" y="220" text-anchor="end">红灯 ×2</text>
+<text class="lbl en" x="1042" y="220" text-anchor="end">red ×2</text>
+<polyline class="w" points="1130,245 982,245 982,300"/>
+<circle class="dot" cx="1060" cy="245" r="3.6"/>
+<text class="star" x="990" y="280" text-anchor="start">*</text>
+<g class="part" data-id="m2_note" tabindex="0" role="button" aria-label="原图上的标注 “LED Delay → To detect motion” / Slide note “LED Delay → To detect motion”">
+<rect class="hit" x="940" y="410" width="226" height="82" rx="6"/>
+<rect class="notebox" x="944" y="414" width="216" height="74" rx="6"/>
+<text class="note zh" x="952" y="433" text-anchor="start">原图在 * 处标注：</text>
+<text class="note en" x="952" y="433" text-anchor="start">Slide note at *:</text>
+<text class="note" x="952" y="452" text-anchor="start">LED Delay → To detect motion</text>
+<text class="small zh" x="952" y="471" text-anchor="start">原图没画它接什么</text>
+<text class="small en" x="952" y="471" text-anchor="start">(connection not shown)</text>
+</g>
+<text class="logic zh" x="785" y="526" text-anchor="start">亮：第 1 颗导通 → PNP 基极被拉低 → PNP 导通 → 红灯亮</text>
+<text class="logic en" x="785" y="526" text-anchor="start">Bright: 1st on → PNP base pulled low → PNP on → red on</text>
+<text class="logic zh" x="785" y="546" text-anchor="start">暗：第 1 颗截止 → 5 kΩ 把 PNP 基极拉高 → 红灯灭</text>
+<text class="logic en" x="785" y="546" text-anchor="start">Dark: 1st off → 5 kΩ pulls the PNP base high → red off</text>
+<rect class="mod" x="1190" y="40" width="480" height="520" rx="10" style="--m:var(--m6)"/>
+<text class="mtitle zh" x="1204" y="66" text-anchor="start" style="--m:var(--m6)">模块 6 · PIR 人体感应</text>
+<text class="mtitle en" x="1204" y="66" text-anchor="start" style="--m:var(--m6)">Module 6 · PIR motion sensor</text>
+<text class="msub zh" x="1204" y="86" text-anchor="start">有人移动 → 白灯亮（第 7、10 页）</text>
+<text class="msub en" x="1204" y="86" text-anchor="start">Motion → white LED on (slides 7, 10)</text>
+<polygon class="fill" points="1283,142 1297,142 1290,131"/>
+<text class="rail" x="1290" y="126" text-anchor="middle">V</text>
+<polyline class="w" points="1290,140 1290,178"/>
+<g class="part" data-id="m6_pir" tabindex="0" role="button" aria-label="PIR 人体红外感应模块 / PIR motion-sensor module">
+<rect class="hit" x="1260" y="176" width="65" height="48" rx="6"/>
+<circle class="body" cx="1290" cy="200" r="22"/>
+<text class="lbl" x="1290" y="205" text-anchor="middle">PIR</text>
+<text class="pin" x="1262" y="186" text-anchor="start">+</text>
+<text class="pin" x="1262" y="226" text-anchor="start">−</text>
+</g>
+<text class="badge" data-q="m6_pir" x="1318" y="208"></text>
+<g class="part" data-id="m6_led" tabindex="0" role="button" aria-label="模块 6 白灯 / Module 6 · white LED">
+<rect class="hit" x="1272" y="226" width="48" height="70" rx="6"/>
+<circle class="halo" data-led="m6w" cx="1290" cy="262.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m6w" style="--c:#F4D35E" points="1280,254.0 1300,254.0 1290,270.0"/>
+<line class="w" x1="1280" y1="270.0" x2="1300" y2="270.0"/>
+<polyline class="w" points="1290,222 1290,254.0"/>
+<polyline class="w" points="1290,270.0 1290,302"/>
+<line class="w thin" x1="1303" y1="256.0" x2="1314" y2="248.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1303" y1="264.0" x2="1314" y2="256.0" marker-end="url(#arrs)"/>
+</g>
+<polyline class="w" points="1290,302 1290,310"/>
+<line class="w" x1="1276" y1="310" x2="1304" y2="310"/>
+<line class="w" x1="1281" y1="315" x2="1299" y2="315"/>
+<line class="w" x1="1286" y1="320" x2="1294" y2="320"/>
+<text class="small zh" x="1220" y="352" text-anchor="start">原图画法（实线）：</text>
+<text class="small en" x="1220" y="352" text-anchor="start">As on the slide (solid):</text>
+<text class="small zh" x="1220" y="370" text-anchor="start">V → PIR → 白灯 → 地</text>
+<text class="small en" x="1220" y="370" text-anchor="start">V → PIR → LED → ground</text>
+<g class="part" data-id="m6_pir" tabindex="0" role="button" aria-label="PIR 人体红外感应模块 / PIR motion-sensor module">
+<rect class="hit" x="1415" y="148" width="135" height="124" rx="6"/>
+<rect class="pcb" x="1425" y="175" width="120" height="90" rx="6"/>
+<path class="dome" d="M1455,182 A30,30 0 0 1 1515,182 Z"/>
+<text class="lbl zh" x="1485" y="230" text-anchor="middle">PIR 模块</text>
+<text class="lbl en" x="1485" y="230" text-anchor="middle">PIR module</text>
+</g>
+<polyline class="w dash" points="1545,200 1570,200"/>
+<text class="pin" x="1548" y="196" text-anchor="start">VCC</text>
+<polyline class="w dash" points="1545,225 1570,225"/>
+<text class="pin" x="1548" y="221" text-anchor="start">OUT</text>
+<polyline class="w dash" points="1545,250 1570,250"/>
+<text class="pin" x="1548" y="246" text-anchor="start">GND</text>
+<polygon class="fill" points="1593,142 1607,142 1600,131"/>
+<text class="rail" x="1600" y="126" text-anchor="middle">V</text>
+<polyline class="w dash" points="1570,200 1600,200 1600,140"/>
+<polyline class="w dash" points="1570,225 1635,225 1635,236"/>
+<g class="part" data-id="m6_led" tabindex="0" role="button" aria-label="模块 6 白灯 / Module 6 · white LED">
+<rect class="hit" x="1618" y="236" width="46" height="60" rx="6"/>
+<circle class="halo" data-led="m6w" cx="1635" cy="269.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m6w" style="--c:#F4D35E" points="1625,261.0 1645,261.0 1635,277.0"/>
+<line class="w" x1="1625" y1="277.0" x2="1645" y2="277.0"/>
+<polyline class="w dash" points="1635,236 1635,261.0"/>
+<polyline class="w dash" points="1635,277.0 1635,302"/>
+<line class="w thin" x1="1648" y1="263.0" x2="1659" y2="255.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1648" y1="271.0" x2="1659" y2="263.0" marker-end="url(#arrs)"/>
+</g>
+<polyline class="w dash" points="1635,302 1635,310"/>
+<line class="w" x1="1621" y1="310" x2="1649" y2="310"/>
+<line class="w" x1="1626" y1="315" x2="1644" y2="315"/>
+<line class="w" x1="1631" y1="320" x2="1639" y2="320"/>
+<polyline class="w dash" points="1570,250 1585,250 1585,302"/>
+<polyline class="w dash" points="1585,302 1585,310"/>
+<line class="w" x1="1571" y1="310" x2="1599" y2="310"/>
+<line class="w" x1="1576" y1="315" x2="1594" y2="315"/>
+<line class="w" x1="1581" y1="320" x2="1589" y2="320"/>
+<text class="small zh" x="1425" y="352" text-anchor="start">PIR 模块一般有 3 根针：</text>
+<text class="small en" x="1425" y="352" text-anchor="start">PIR modules usually have 3 pins:</text>
+<text class="small zh" x="1425" y="370" text-anchor="start">OUT 驱动白灯（推断接法，虚线）</text>
+<text class="small en" x="1425" y="370" text-anchor="start">OUT drives the LED (inferred, dashed)</text>
+<g class="part" data-id="m6_or" tabindex="0" role="button" aria-label="“或”逻辑（OR） / OR logic">
+<rect class="hit" x="1210" y="392" width="440" height="156" rx="6"/>
+<rect class="notebox" x="1214" y="396" width="432" height="148" rx="8"/>
+<text class="lbl zh" x="1230" y="420" text-anchor="start">“或”逻辑（第 11 页 Dual Sensor Activation）</text>
+<text class="lbl en" x="1230" y="420" text-anchor="start">OR logic (slide 11, Dual Sensor Activation)</text>
+<text class="note zh" x="1230" y="444" text-anchor="start">光敏管 OR PIR，任何一个都能点亮白灯：</text>
+<text class="note en" x="1230" y="444" text-anchor="start">Light sensor OR PIR: either one lights the white LED:</text>
+<text class="logic zh" x="1230" y="466" text-anchor="start">天暗 OR 有人动 → 有白光</text>
+<text class="logic en" x="1230" y="466" text-anchor="start">dark OR motion → white light</text>
+<text class="small zh" x="1230" y="492" text-anchor="start">框图把 PIR 连到模块 1 的白灯；模块 6 原图是 PIR 单独</text>
+<text class="small en" x="1230" y="492" text-anchor="start">The block diagram links the PIR to module 1&#x27;s white LED, but</text>
+<text class="small zh" x="1230" y="510" text-anchor="start">驱动一颗白灯。是不是同一颗灯，原图没定。</text>
+<text class="small en" x="1230" y="510" text-anchor="start">module 6&#x27;s sketch has its own LED; the slides don&#x27;t say which.</text>
+<text class="small ia zh" x="1230" y="532" text-anchor="start">点这里看细节</text>
+<text class="small ia en" x="1230" y="532" text-anchor="start">Click for details</text>
+</g>
+<rect class="mod" x="30" y="600" width="440" height="590" rx="10" style="--m:var(--m4)"/>
+<text class="mtitle zh" x="44" y="626" text-anchor="start" style="--m:var(--m4)">模块 4 · 延时渐灭</text>
+<text class="mtitle en" x="44" y="626" text-anchor="start" style="--m:var(--m4)">Module 4 · fade-out delay</text>
+<text class="msub zh" x="44" y="646" text-anchor="start">node B → RC → 下面那颗红灯</text>
+<text class="msub en" x="44" y="646" text-anchor="start">node B → RC → lower red LED</text>
+<text class="node" x="50" y="772" text-anchor="start">node B</text>
+<text class="small zh" x="50" y="790" text-anchor="start">（来自模块 1，第 1 颗的基极）</text>
+<text class="small en" x="50" y="790" text-anchor="start">(from module 1: 1st transistor&#x27;s base)</text>
+<text class="small zh" x="50" y="807" text-anchor="start">原图：(act as switch)</text>
+<text class="small en" x="50" y="807" text-anchor="start">Slide: (act as switch)</text>
+<g class="part" data-id="m4_rin" tabindex="0" role="button" aria-label="模块 4 输入电阻 R / Module 4 · input resistor R">
+<rect class="hit" x="190" y="815" width="50" height="30" rx="6"/>
+<polyline class="w" points="190,830 193.75,822 201.25,838 208.75,822 216.25,838 223.75,822 231.25,838 235,830"/>
+</g>
+<text class="val" x="206" y="812" text-anchor="start">R</text>
+<polyline class="w" points="235,830 292,830"/>
+<circle class="dot" cx="260" cy="830" r="3.6"/>
+<g class="part" data-id="m4_cap" tabindex="0" role="button" aria-label="模块 4 极性电容 ×2（并联） / Module 4 · polarized capacitors ×2 (parallel)">
+<rect class="hit" x="215" y="845" width="90" height="75" rx="6"/>
+<polyline class="w" points="260,830 260,852"/>
+<polyline class="w" points="235,852 285,852"/>
+<polyline class="w" points="235,852 235,872.0"/>
+<line class="w thick" x1="224" y1="872.0" x2="246" y2="872.0"/>
+<path class="w thick nofill" d="M224,883.0 Q235,877.0 246,883.0"/>
+<polyline class="w" points="235,880.0 235,900"/>
+<text class="plus" x="215" y="870.0" text-anchor="start">+</text>
+<polyline class="w" points="285,852 285,872.0"/>
+<line class="w thick" x1="274" y1="872.0" x2="296" y2="872.0"/>
+<path class="w thick nofill" d="M274,883.0 Q285,877.0 296,883.0"/>
+<polyline class="w" points="285,880.0 285,900"/>
+<text class="plus" x="265" y="870.0" text-anchor="start">+</text>
+<polyline class="w" points="235,900 285,900"/>
+</g>
+<circle class="dot" cx="260" cy="852" r="3.6"/>
+<circle class="dot" cx="260" cy="900" r="3.6"/>
+<polyline class="w" points="260,900 260,930"/>
+<polyline class="w" points="260,930 260,938"/>
+<line class="w" x1="246" y1="938" x2="274" y2="938"/>
+<line class="w" x1="251" y1="943" x2="269" y2="943"/>
+<line class="w" x1="256" y1="948" x2="264" y2="948"/>
+<text class="lbl zh" x="280" y="946" text-anchor="start">极性电容 ×2</text>
+<text class="lbl en" x="280" y="946" text-anchor="start">C ×2 (polarized)</text>
+<g class="part" data-id="m4_rr" tabindex="0" role="button" aria-label="模块 4 放电电阻 R + R / Module 4 · discharge resistors R + R">
+<rect class="hit" x="285" y="812" width="90" height="33" rx="6"/>
+<polyline class="w" points="292,830 294.9166666666667,822 300.75,838 306.5833333333333,822 312.4166666666667,838 318.25,822 324.0833333333333,838 327,830"/>
+<polyline class="w" points="327,830 335,830"/>
+<polyline class="w" points="335,830 337.9166666666667,822 343.75,838 349.5833333333333,822 355.4166666666667,838 361.25,822 367.0833333333333,838 370,830"/>
+</g>
+<text class="val" x="318" y="812" text-anchor="start">R  R</text>
+<polyline class="w" points="370,830 385,830"/>
+<g class="part" data-id="m4_q" tabindex="0" role="button" aria-label="模块 4 三极管 Q（NPN） / Module 4 · transistor Q (NPN)">
+<rect class="hit" x="380" y="785" width="85" height="90" rx="6"/>
+<circle class="body" cx="415" cy="830" r="22"/>
+<line class="w thick" x1="407" y1="816" x2="407" y2="844"/>
+<line class="w" x1="407" y1="823" x2="427" y2="810"/>
+<line class="w" x1="407" y1="837" x2="427" y2="850"/>
+<polyline class="w" points="427,810 427,790"/>
+<polyline class="w" points="427,850 427,870"/>
+<polygon class="fill" points="427,850 416,849 422,841"/>
+<polyline class="w" points="385,830 407,830"/>
+<text class="pin" x="388" y="825" text-anchor="end">B</text>
+<text class="pin" x="431" y="803" text-anchor="start">C</text>
+<text class="pin" x="431" y="867" text-anchor="start">E</text>
+<text class="lbl zh" x="443" y="834" text-anchor="start">Q</text>
+<text class="lbl en" x="443" y="834" text-anchor="start">Q</text>
+<text class="badge" data-q="m4_q" x="443" y="852"></text>
+</g>
+<polyline class="w" points="427,870 427,878"/>
+<line class="w" x1="413" y1="878" x2="441" y2="878"/>
+<line class="w" x1="418" y1="883" x2="436" y2="883"/>
+<line class="w" x1="423" y1="888" x2="431" y2="888"/>
+<polygon class="fill" points="420,674 434,674 427,663"/>
+<text class="rail" x="427" y="658" text-anchor="middle">+3.3 V</text>
+<g class="part" data-id="m4_rl" tabindex="0" role="button" aria-label="模块 4 红灯限流电阻 R / Module 4 · LED resistor R">
+<rect class="hit" x="413" y="682" width="28" height="50" rx="6"/>
+<polyline class="w" points="427,672 427,685"/>
+<polyline class="w" points="427,685 435,688.5833333333334 419,695.75 435,702.9166666666666 419,710.0833333333334 435,717.25 419,724.4166666666666 427,728"/>
+</g>
+<text class="val" x="440" y="712" text-anchor="start">R</text>
+<g class="part" data-id="m4_led" tabindex="0" role="button" aria-label="模块 4 下面那颗红灯 / Module 4 · lower red LED">
+<rect class="hit" x="408" y="730" width="52" height="55" rx="6"/>
+<circle class="halo" data-led="m4r" cx="427" cy="759.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m4r" style="--c:#E5484D" points="417,751.0 437,751.0 427,767.0"/>
+<line class="w" x1="417" y1="767.0" x2="437" y2="767.0"/>
+<polyline class="w" points="427,728 427,751.0"/>
+<polyline class="w" points="427,767.0 427,790"/>
+<line class="w thin" x1="440" y1="753.0" x2="451" y2="745.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="440" y1="761.0" x2="451" y2="753.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="298" y="760" text-anchor="start">下面那颗红灯</text>
+<text class="lbl en" x="298" y="760" text-anchor="start">lower red LED</text>
+<text class="logic zh" x="50" y="1000" text-anchor="start">亮：node B 经 R 给电容充电、给 Q 供电 → 红灯亮</text>
+<text class="logic en" x="50" y="1000" text-anchor="start">Bright: node B charges C via R and drives Q → red on</text>
+<text class="logic zh" x="50" y="1022" text-anchor="start">变暗：电容经 R R 放电进 Q 的基极 → 红灯慢慢变暗</text>
+<text class="logic en" x="50" y="1022" text-anchor="start">Dark: C discharges via R R into Q&#x27;s base → red fades</text>
+<text class="small zh" x="50" y="1052" text-anchor="start">推断：node B 被模块 1 第 1 颗的 B-E 结钳在约 0.6–0.7 V，</text>
+<text class="small en" x="50" y="1052" text-anchor="start">Inference: node B sits near 0.6–0.7 V (clamped by the 1st</text>
+<text class="small zh" x="50" y="1070" text-anchor="start">而 Q 自己也要约 0.6 V 才导通，所以驱动余量很小。</text>
+<text class="small en" x="50" y="1070" text-anchor="start">transistor&#x27;s B-E junction) and Q needs ~0.6 V too: a thin margin.</text>
+<text class="small zh" x="50" y="1088" text-anchor="start">电容也可能经 R 倒流回第 1 颗的基极，让白灯晚一点亮。</text>
+<text class="small en" x="50" y="1088" text-anchor="start">C may also discharge back into that base, delaying the white LEDs.</text>
+<text class="small zh" x="50" y="1106" text-anchor="start">原图没写阻值和容量，以上都没法定量。</text>
+<text class="small en" x="50" y="1106" text-anchor="start">No values on the slides, so none of this can be quantified.</text>
+<rect class="mod" x="500" y="600" width="250" height="590" rx="10" style="--m:var(--m3)"/>
+<text class="mtitle zh" x="514" y="626" text-anchor="start" style="--m:var(--m3)">模块 3 · 反相指示灯</text>
+<text class="mtitle en" x="514" y="626" text-anchor="start" style="--m:var(--m3)">Module 3 · indicator</text>
+<text class="msub zh" x="514" y="646" text-anchor="start">node A → 上面那颗红灯（反相）</text>
+<text class="msub en" x="514" y="646" text-anchor="start">Inverted: node A → upper red LED</text>
+<text class="node" x="518" y="772" text-anchor="start">node A</text>
+<text class="small zh" x="518" y="790" text-anchor="start">（来自模块 1，</text>
+<text class="small en" x="518" y="790" text-anchor="start">(module 1, 2nd</text>
+<text class="small zh" x="518" y="807" text-anchor="start">第 2 颗的集电极）</text>
+<text class="small en" x="518" y="807" text-anchor="start">transistor&#x27;s C)</text>
+<g class="part" data-id="m3_rb" tabindex="0" role="button" aria-label="模块 3 基极电阻 R / Module 3 · base resistor R">
+<rect class="hit" x="585" y="815" width="55" height="30" rx="6"/>
+<polyline class="w" points="590,830 593.75,822 601.25,838 608.75,822 616.25,838 623.75,822 631.25,838 635,830"/>
+</g>
+<text class="val" x="608" y="856" text-anchor="start">R</text>
+<polyline class="w" points="635,830 650,830"/>
+<g class="part" data-id="m3_q" tabindex="0" role="button" aria-label="模块 3 三极管 Q（NPN） / Module 3 · transistor Q (NPN)">
+<rect class="hit" x="645" y="785" width="100" height="90" rx="6"/>
+<circle class="body" cx="680" cy="830" r="22"/>
+<line class="w thick" x1="672" y1="816" x2="672" y2="844"/>
+<line class="w" x1="672" y1="823" x2="692" y2="810"/>
+<line class="w" x1="672" y1="837" x2="692" y2="850"/>
+<polyline class="w" points="692,810 692,790"/>
+<polyline class="w" points="692,850 692,870"/>
+<polygon class="fill" points="692,850 681,849 687,841"/>
+<polyline class="w" points="650,830 672,830"/>
+<text class="pin" x="653" y="825" text-anchor="end">B</text>
+<text class="pin" x="696" y="803" text-anchor="start">C</text>
+<text class="pin" x="696" y="867" text-anchor="start">E</text>
+<text class="lbl zh" x="708" y="834" text-anchor="start">Q</text>
+<text class="lbl en" x="708" y="834" text-anchor="start">Q</text>
+<text class="badge" data-q="m3_q" x="708" y="852"></text>
+</g>
+<polyline class="w" points="692,870 692,878"/>
+<line class="w" x1="678" y1="878" x2="706" y2="878"/>
+<line class="w" x1="683" y1="883" x2="701" y2="883"/>
+<line class="w" x1="688" y1="888" x2="696" y2="888"/>
+<polygon class="fill" points="685,674 699,674 692,663"/>
+<text class="rail" x="692" y="658" text-anchor="middle">+3.3 V</text>
+<g class="part" data-id="m3_rl" tabindex="0" role="button" aria-label="模块 3 红灯限流电阻 R / Module 3 · LED resistor R">
+<rect class="hit" x="678" y="682" width="28" height="50" rx="6"/>
+<polyline class="w" points="692,672 692,685"/>
+<polyline class="w" points="692,685 700,688.5833333333334 684,695.75 700,702.9166666666666 684,710.0833333333334 700,717.25 684,724.4166666666666 692,728"/>
+</g>
+<text class="val" x="705" y="712" text-anchor="start">R</text>
+<g class="part" data-id="m3_led" tabindex="0" role="button" aria-label="模块 3 上面那颗红灯 / Module 3 · upper red LED">
+<rect class="hit" x="673" y="730" width="52" height="55" rx="6"/>
+<circle class="halo" data-led="m3r" cx="692" cy="759.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m3r" style="--c:#E5484D" points="682,751.0 702,751.0 692,767.0"/>
+<line class="w" x1="682" y1="767.0" x2="702" y2="767.0"/>
+<polyline class="w" points="692,728 692,751.0"/>
+<polyline class="w" points="692,767.0 692,790"/>
+<line class="w thin" x1="705" y1="753.0" x2="716" y2="745.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="705" y1="761.0" x2="716" y2="753.0" marker-end="url(#arrs)"/>
+</g>
+<text class="logic zh" x="518" y="1000" text-anchor="start">白灯亮（暗）→ node A ≈ 0.1 V</text>
+<text class="logic en" x="518" y="1000" text-anchor="start">Dark: node A ≈ 0.1 V</text>
+<text class="logic zh" x="518" y="1020" text-anchor="start">→ Q 截止 → 红灯灭</text>
+<text class="logic en" x="518" y="1020" text-anchor="start">→ Q off → red off</text>
+<text class="logic zh" x="518" y="1048" text-anchor="start">白灯灭（亮）→ node A 升到</text>
+<text class="logic en" x="518" y="1048" text-anchor="start">Bright: node A rises to</text>
+<text class="logic zh" x="518" y="1068" text-anchor="start">约 0.7 V（推断，电流经白灯）</text>
+<text class="logic en" x="518" y="1068" text-anchor="start">≈ 0.7 V (est., via white LEDs)</text>
+<text class="logic zh" x="518" y="1088" text-anchor="start">→ Q 导通 → 红灯亮</text>
+<text class="logic en" x="518" y="1088" text-anchor="start">→ Q on → red on</text>
+<text class="small zh" x="518" y="1116" text-anchor="start">推断：驱动余量和模块 4 一样小</text>
+<text class="small en" x="518" y="1116" text-anchor="start">Inference: margin as thin as module 4</text>
+<polyline class="w link" points="402,290 578,290 578,580 485,580 485,830 590,830"/>
+<polyline class="w link" points="180,400 180,580 15,580 15,830 190,830"/>
+<rect class="mod" x="770" y="600" width="900" height="590" rx="10" style="--m:var(--m5)"/>
+<text class="mtitle zh" x="784" y="626" text-anchor="start" style="--m:var(--m5)">模块 5 · RGB 三级环形振荡（和光控部分独立）</text>
+<text class="mtitle en" x="784" y="626" text-anchor="start" style="--m:var(--m5)">Module 5 · RGB three-stage ring oscillator (independent of the light sensor)</text>
+<text class="msub zh" x="784" y="646" text-anchor="start">三颗 NPN + 三颗电容轮流开关，RGB 轮流变色（第 7、11、12 页）</text>
+<text class="msub en" x="784" y="646" text-anchor="start">Three NPNs and three capacitors switch in turn, so the RGB LED cycles (slides 7, 11, 12)</text>
+<polygon class="fill" points="813,684 827,684 820,673"/>
+<text class="rail" x="820" y="668" text-anchor="middle">+3.3 V</text>
+<polyline class="w" points="820,682 820,690 840,690"/>
+<g class="part" data-id="m5_ra" tabindex="0" role="button" aria-label="模块 5 R_A 电位器：调亮度（amplitude） / Module 5 · R_A pot: brightness (amplitude)">
+<rect class="hit" x="832" y="670" width="78" height="40" rx="6"/>
+<polyline class="w" points="840,690 845.0,682 855.0,698 865.0,682 875.0,698 885.0,682 895.0,698 900,690"/>
+<line class="w" x1="848" y1="706" x2="892" y2="672" marker-end="url(#arr)"/>
+</g>
+<polyline class="w" points="900,690 1550,690"/>
+<circle class="dot" cx="940" cy="690" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="926" y="730" width="28" height="80" rx="6"/>
+<polyline class="w" points="940,690 940,740"/>
+<polyline class="w" points="940,740 948,745.0 932,755.0 948,765.0 932,775.0 948,785.0 932,795.0 940,800"/>
+</g>
+<polyline class="w" points="940,800 940,900 960,900"/>
+<text class="val" x="928" y="765" text-anchor="end">R1</text>
+<text class="val" x="928" y="782" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="955" y="855" width="95" height="90" rx="6"/>
+<circle class="body" cx="990" cy="900" r="22"/>
+<line class="w thick" x1="982" y1="886" x2="982" y2="914"/>
+<line class="w" x1="982" y1="893" x2="1002" y2="880"/>
+<line class="w" x1="982" y1="907" x2="1002" y2="920"/>
+<polyline class="w" points="1002,880 1002,860"/>
+<polyline class="w" points="1002,920 1002,940"/>
+<polygon class="fill" points="1002,920 991,919 997,911"/>
+<polyline class="w" points="960,900 982,900"/>
+<text class="pin" x="963" y="895" text-anchor="end">B</text>
+<text class="pin" x="1006" y="873" text-anchor="start">C</text>
+<text class="pin" x="1006" y="937" text-anchor="start">E</text>
+<text class="lbl zh" x="1018" y="904" text-anchor="start">Q1</text>
+<text class="lbl en" x="1018" y="904" text-anchor="start">Q1</text>
+<text class="badge" data-q="m5q1" x="1018" y="922"></text>
+</g>
+<polyline class="w" points="1002,940 1002,1000"/>
+<circle class="dot" cx="940" cy="900" r="3.6"/>
+<circle class="dot" cx="1050" cy="690" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="1032" y="700" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5g" cx="1050" cy="720.0" r="17" style="--c:#2FA84F"/>
+<polygon class="ledbody" data-led="m5g" style="--c:#2FA84F" points="1040,712.0 1060,712.0 1050,728.0"/>
+<line class="w" x1="1040" y1="728.0" x2="1060" y2="728.0"/>
+<polyline class="w" points="1050,690 1050,712.0"/>
+<polyline class="w" points="1050,728.0 1050,750"/>
+<line class="w thin" x1="1063" y1="714.0" x2="1074" y2="706.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1063" y1="722.0" x2="1074" y2="714.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="1080" y="718" text-anchor="start">LED1</text>
+<text class="col" x="1080" y="737" style="fill:var(--m4)">G</text>
+<g class="part" data-id="m5_s12" tabindex="0" role="button" aria-label="模块 5 开关 S1、S2（绿、蓝） / Module 5 · switches S1, S2 (green, blue)">
+<rect class="hit" x="1040" y="750" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="1050" cy="756" r="3"/>
+<circle class="pin-o" cx="1050" cy="786" r="3"/>
+<line class="w dash" x1="1050" y1="786" x2="1051" y2="759"/>
+<polyline class="w dash" points="1050,750 1050,753"/>
+<polyline class="w dash" points="1050,789 1050,792"/>
+</g>
+<text class="val" x="1068" y="780" text-anchor="start">S1</text>
+<polyline class="w" points="1050,792 1050,850"/>
+<polyline class="w" points="1002,860 1002,850 1050,850"/>
+<circle class="dot" cx="1050" cy="850" r="3.6"/>
+<polyline class="w" points="1050,850 1090,850 1090,900 1098,900"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="1092" y="880" width="44" height="40" rx="6"/>
+<polyline class="w" points="1098,900 1110.0,900"/>
+<line class="w thick" x1="1110.0" y1="889" x2="1110.0" y2="911"/>
+<path class="w thick nofill" d="M1121.0,889 Q1115.0,900 1121.0,911"/>
+<polyline class="w" points="1118.0,900 1130,900"/>
+<text class="plus" x="1099.0" y="888" text-anchor="start">+</text>
+</g>
+<text class="val" x="1100" y="933" text-anchor="start">C2</text>
+<polyline class="w" points="1130,900 1190,900"/>
+<circle class="dot" cx="1190" cy="690" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="1176" y="730" width="28" height="80" rx="6"/>
+<polyline class="w" points="1190,690 1190,740"/>
+<polyline class="w" points="1190,740 1198,745.0 1182,755.0 1198,765.0 1182,775.0 1198,785.0 1182,795.0 1190,800"/>
+</g>
+<polyline class="w" points="1190,800 1190,900 1210,900"/>
+<text class="val" x="1178" y="765" text-anchor="end">R2</text>
+<text class="val" x="1178" y="782" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="1205" y="855" width="95" height="90" rx="6"/>
+<circle class="body" cx="1240" cy="900" r="22"/>
+<line class="w thick" x1="1232" y1="886" x2="1232" y2="914"/>
+<line class="w" x1="1232" y1="893" x2="1252" y2="880"/>
+<line class="w" x1="1232" y1="907" x2="1252" y2="920"/>
+<polyline class="w" points="1252,880 1252,860"/>
+<polyline class="w" points="1252,920 1252,940"/>
+<polygon class="fill" points="1252,920 1241,919 1247,911"/>
+<polyline class="w" points="1210,900 1232,900"/>
+<text class="pin" x="1213" y="895" text-anchor="end">B</text>
+<text class="pin" x="1256" y="873" text-anchor="start">C</text>
+<text class="pin" x="1256" y="937" text-anchor="start">E</text>
+<text class="lbl zh" x="1268" y="904" text-anchor="start">Q2</text>
+<text class="lbl en" x="1268" y="904" text-anchor="start">Q2</text>
+<text class="badge" data-q="m5q2" x="1268" y="922"></text>
+</g>
+<polyline class="w" points="1252,940 1252,1000"/>
+<circle class="dot" cx="1190" cy="900" r="3.6"/>
+<circle class="dot" cx="1300" cy="690" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="1282" y="700" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5b" cx="1300" cy="720.0" r="17" style="--c:#2F6FD6"/>
+<polygon class="ledbody" data-led="m5b" style="--c:#2F6FD6" points="1290,712.0 1310,712.0 1300,728.0"/>
+<line class="w" x1="1290" y1="728.0" x2="1310" y2="728.0"/>
+<polyline class="w" points="1300,690 1300,712.0"/>
+<polyline class="w" points="1300,728.0 1300,750"/>
+<line class="w thin" x1="1313" y1="714.0" x2="1324" y2="706.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1313" y1="722.0" x2="1324" y2="714.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="1330" y="718" text-anchor="start">LED2</text>
+<text class="col" x="1330" y="737" style="fill:var(--m2)">B</text>
+<g class="part" data-id="m5_s12" tabindex="0" role="button" aria-label="模块 5 开关 S1、S2（绿、蓝） / Module 5 · switches S1, S2 (green, blue)">
+<rect class="hit" x="1290" y="750" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="1300" cy="756" r="3"/>
+<circle class="pin-o" cx="1300" cy="786" r="3"/>
+<line class="w dash" x1="1300" y1="786" x2="1301" y2="759"/>
+<polyline class="w dash" points="1300,750 1300,753"/>
+<polyline class="w dash" points="1300,789 1300,792"/>
+</g>
+<text class="val" x="1318" y="780" text-anchor="start">S2</text>
+<polyline class="w" points="1300,792 1300,850"/>
+<polyline class="w" points="1252,860 1252,850 1300,850"/>
+<circle class="dot" cx="1300" cy="850" r="3.6"/>
+<polyline class="w" points="1300,850 1340,850 1340,900 1348,900"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="1342" y="880" width="44" height="40" rx="6"/>
+<polyline class="w" points="1348,900 1360.0,900"/>
+<line class="w thick" x1="1360.0" y1="889" x2="1360.0" y2="911"/>
+<path class="w thick nofill" d="M1371.0,889 Q1365.0,900 1371.0,911"/>
+<polyline class="w" points="1368.0,900 1380,900"/>
+<text class="plus" x="1349.0" y="888" text-anchor="start">+</text>
+</g>
+<text class="val" x="1350" y="933" text-anchor="start">C3</text>
+<polyline class="w" points="1380,900 1440,900"/>
+<circle class="dot" cx="1440" cy="690" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="1426" y="730" width="28" height="80" rx="6"/>
+<polyline class="w" points="1440,690 1440,740"/>
+<polyline class="w" points="1440,740 1448,745.0 1432,755.0 1448,765.0 1432,775.0 1448,785.0 1432,795.0 1440,800"/>
+</g>
+<polyline class="w" points="1440,800 1440,900 1460,900"/>
+<text class="val" x="1428" y="765" text-anchor="end">R3</text>
+<text class="val" x="1428" y="782" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="1455" y="855" width="95" height="90" rx="6"/>
+<circle class="body" cx="1490" cy="900" r="22"/>
+<line class="w thick" x1="1482" y1="886" x2="1482" y2="914"/>
+<line class="w" x1="1482" y1="893" x2="1502" y2="880"/>
+<line class="w" x1="1482" y1="907" x2="1502" y2="920"/>
+<polyline class="w" points="1502,880 1502,860"/>
+<polyline class="w" points="1502,920 1502,940"/>
+<polygon class="fill" points="1502,920 1491,919 1497,911"/>
+<polyline class="w" points="1460,900 1482,900"/>
+<text class="pin" x="1463" y="895" text-anchor="end">B</text>
+<text class="pin" x="1506" y="873" text-anchor="start">C</text>
+<text class="pin" x="1506" y="937" text-anchor="start">E</text>
+<text class="lbl zh" x="1518" y="904" text-anchor="start">Q3</text>
+<text class="lbl en" x="1518" y="904" text-anchor="start">Q3</text>
+<text class="badge" data-q="m5q3" x="1518" y="922"></text>
+</g>
+<polyline class="w" points="1502,940 1502,1000"/>
+<circle class="dot" cx="1440" cy="900" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="1532" y="700" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5r" cx="1550" cy="720.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m5r" style="--c:#E5484D" points="1540,712.0 1560,712.0 1550,728.0"/>
+<line class="w" x1="1540" y1="728.0" x2="1560" y2="728.0"/>
+<polyline class="w" points="1550,690 1550,712.0"/>
+<polyline class="w" points="1550,728.0 1550,750"/>
+<line class="w thin" x1="1563" y1="714.0" x2="1574" y2="706.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1563" y1="722.0" x2="1574" y2="714.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="1580" y="718" text-anchor="start">LED3</text>
+<text class="col" x="1580" y="737" style="fill:var(--m5)">R</text>
+<g class="part" data-id="m5_s3" tabindex="0" role="button" aria-label="模块 5 开关 switch3（红色那一路） / Module 5 · switch3 (red channel)">
+<rect class="hit" x="1540" y="750" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="1550" cy="756" r="3"/>
+<circle class="pin-o" cx="1550" cy="786" r="3"/>
+<line class="w" x1="1550" y1="786" x2="1551" y2="759"/>
+<polyline class="w" points="1550,750 1550,753"/>
+<polyline class="w" points="1550,789 1550,792"/>
+</g>
+<text class="val" x="1568" y="780" text-anchor="start">switch3</text>
+<g class="part" data-id="m5_rb" tabindex="0" role="button" aria-label="模块 5 R_B 电位器：调频率 / Module 5 · R_B pot: frequency">
+<rect class="hit" x="1532" y="792" width="48" height="48" rx="6"/>
+<polyline class="w dash" points="1550,792 1558,796.0 1542,804.0 1558,812.0 1542,820.0 1558,828.0 1542,836.0 1550,840"/>
+<line class="w dash" x1="1536" y1="836" x2="1566" y2="800" marker-end="url(#arr)"/>
+</g>
+<text class="lbl zh" x="1572" y="822" text-anchor="start">R_B 调频率</text>
+<text class="lbl en" x="1572" y="822" text-anchor="start">R_B: freq.</text>
+<text class="small zh" x="1572" y="840" text-anchor="start">（位置推断）</text>
+<text class="small en" x="1572" y="840" text-anchor="start">(inferred)</text>
+<polyline class="w" points="1550,840 1550,850"/>
+<polyline class="w" points="1502,860 1502,850 1550,850"/>
+<circle class="dot" cx="1550" cy="850" r="3.6"/>
+<polyline class="w" points="1550,850 1590,850 1590,1060 870,1060 870,900 878,900"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="872" y="880" width="44" height="40" rx="6"/>
+<polyline class="w" points="878,900 890.0,900"/>
+<line class="w thick" x1="890.0" y1="889" x2="890.0" y2="911"/>
+<path class="w thick nofill" d="M901.0,889 Q895.0,900 901.0,911"/>
+<polyline class="w" points="898.0,900 910,900"/>
+<text class="plus" x="879.0" y="888" text-anchor="start">+</text>
+</g>
+<text class="val" x="882" y="933" text-anchor="start">C1</text>
+<polyline class="w" points="910,900 940,900"/>
+<polyline class="w" points="1002,1000 1502,1000"/>
+<circle class="dot" cx="1252" cy="1000" r="3.6"/>
+<circle class="dot" cx="1127" cy="1000" r="3.6"/>
+<polyline class="w" points="1127,1000 1127,1008"/>
+<line class="w" x1="1113" y1="1008" x2="1141" y2="1008"/>
+<line class="w" x1="1118" y1="1013" x2="1136" y2="1013"/>
+<line class="w" x1="1123" y1="1018" x2="1131" y2="1018"/>
+<text class="lbl zh" x="786" y="728" text-anchor="start">R_A 调亮度</text>
+<text class="lbl en" x="786" y="728" text-anchor="start">R_A: brightness</text>
+<text class="small zh" x="1370" y="1028" text-anchor="start">Q1–Q3 都是 MJE340（原图手写）</text>
+<text class="small en" x="1370" y="1028" text-anchor="start">Q1–Q3: MJE340 (slide)</text>
+<text class="small zh" x="1370" y="1046" text-anchor="start">S1–S3 画成闭合（三色都打开）</text>
+<text class="small en" x="1370" y="1046" text-anchor="start">S1–S3 drawn closed (all colors on)</text>
+<text class="small zh" x="1150" y="1082" text-anchor="middle">Q3 的集电极经 C1 回到 Q1 的基极：三级连成一个环</text>
+<text class="small en" x="1150" y="1082" text-anchor="middle">Q3&#x27;s collector feeds Q1&#x27;s base through C1, closing the ring</text>
+<text class="logic zh" x="800" y="1112" text-anchor="start">某一级导通 → 集电极突然下降 → 经电容把下一级基极踢到 0.6 V 以下 → 下一级截止（那一色灭）</text>
+<text class="logic en" x="800" y="1112" text-anchor="start">A stage turns on → its collector drops → the capacitor kicks the next base below 0.6 V → that stage turns off (its color goes dark)</text>
+<text class="logic zh" x="800" y="1132" text-anchor="start">→ 它的基极经 20 kΩ 慢慢充回约 0.6 V → 重新导通，再去踢再下一级。理想情况下暗的那一色按 G → B → R 轮流。</text>
+<text class="logic en" x="800" y="1132" text-anchor="start">→ its base recharges through 20 kΩ to ≈ 0.6 V → it turns back on and kicks the next one. Ideally the dark color steps G → B → R.</text>
+<text class="logic zh" x="800" y="1152" text-anchor="start">每一步是 R × C 的量级（满幅时约 0.7RC；这里 LED 当负载、电源只有 3.3 V，推断会更短，三色也不完全一样）。</text>
+<text class="logic en" x="800" y="1152" text-anchor="start">Each step is of order R × C (≈ 0.7RC for a full swing; with LED loads on 3.3 V it is probably shorter and differs by color).</text>
+<text class="logic zh" x="800" y="1172" text-anchor="start">R_A 调三色亮度（也会稍微影响节奏）；R_B 的接法原图看不清，它具体改哪一步要看实物。</text>
+<text class="logic en" x="800" y="1172" text-anchor="start">R_A sets the brightness of all three (and nudges the timing); R_B&#x27;s wiring is unclear on the slide, so which step it changes is uncertain.</text>
+<text class="small zh" x="30" y="1228" text-anchor="start">实线 = 展示原图画了的；虚线 = 原图没画清、按推断补的。框的颜色和展示里的模块颜色一致。Q1–Q3 只指模块 5；模块 1、2 的管子按原图叫“第 1 颗 / 第 2 颗”。</text>
+<text class="small en" x="30" y="1228" text-anchor="start">Solid = drawn on the slides; dashed = unclear there, filled in by inference. Box colors match the slides. Q1–Q3 mean module 5 only; modules 1–2 use “1st / 2nd” as on the slides.</text>
+<text class="small zh" x="30" y="1248" text-anchor="start">电源：模块 1、2 原图画的是 3 V 电池，模块 3–5 写 +3.3 V，模块 6 写 V；推测实物都由 Analog Discovery Studio（ADS）供电并且共地（node A、B 连到模块 3、4，至少这几个模块必须共地）。</text>
+<text class="small en" x="30" y="1248" text-anchor="start">Supply: the slides draw modules 1–2 with a 3 V battery, modules 3–5 at +3.3 V and module 6 at “V”; presumably all from the Analog Discovery Studio (ADS), with a common ground (node A/B tie modules 1, 3, 4 together, so those must share it).</text>
+<text class="small zh" x="30" y="1268" text-anchor="start">来源：111a Final Presentation（Michael An &amp; Jason Lei，2025-12-11）第 4、6–12、14 页。没写阻值、容量、型号的元件，图上就不写。</text>
+<text class="small en" x="30" y="1268" text-anchor="start">Source: 111a Final Presentation (Michael An &amp; Jason Lei, 2025-12-11), slides 4, 6–12, 14. Values and part numbers not on the slides are left blank.</text>
+<polyline class="flow" data-flow="m1_r5k_q1" points="70,122 70,130 257,130 257,360 257,360 257,380 239,393 239,407 257,420 257,440"/>
+<polyline class="flow" data-flow="m1_r5k_q2" points="70,122 70,130 257,130 257,340 360,340 360,340 382,340 402,360 402,380"/>
+<polyline class="flow" data-flow="m1_led" points="70,122 70,130 480,130 480,245 402,245 402,300 402,300 402,320 384,333 384,347 402,360 402,380"/>
+<polyline class="flow" data-flow="m1_led" points="70,122 70,130 550,130 550,245 402,245 402,300 402,300 402,320 384,333 384,347 402,360 402,380"/>
+<polyline class="flow weak" data-flow="m1_pt" points="70,122 70,130 137,130 137,250 137,270 119,283 119,297 137,310 137,330 137,400 180,400 215,400 237,400 257,420 257,440"/>
+<polyline class="flow weak" data-flow="m2_pt" points="650,122 650,130 717,130 717,250 717,270 699,283 699,297 717,310 717,330 717,400 795,400 817,400 837,420 837,440"/>
+<polyline class="flow" data-flow="m2_r5k" points="650,122 650,130 837,130 837,360 837,360 837,380 819,393 819,407 837,420 837,440"/>
+<polyline class="flow" data-flow="m2_led" points="650,122 650,130 1060,130 1060,245 982,245 982,300 982,300 982,320 964,333 964,347 982,360 982,380"/>
+<polyline class="flow" data-flow="m2_led" points="650,122 650,130 1130,130 1130,245 982,245 982,300 982,300 982,320 964,333 964,347 982,360 982,380"/>
+<polyline class="flow weak" data-flow="m2_pnpb" points="982,300 982,320 962,340 940,340 837,340 837,360 837,380 819,393 819,407 837,420 837,440"/>
+<polyline class="flow" data-flow="m6" points="1290,140 1290,178"/>
+<polyline class="flow" data-flow="m6" points="1290,222 1290,302"/>
+<polyline class="flow" data-flow="m6" points="1600,140 1600,200 1570,200"/>
+<polyline class="flow" data-flow="m6" points="1570,225 1635,225 1635,302"/>
+<polyline class="flow" data-flow="m4_led" points="427,672 427,790 427,790 427,810 409,823 409,837 427,850 427,870"/>
+<polyline class="flow weak" data-flow="m4_dis" points="260,852 260,830 385,830 407,830 427,850 427,870"/>
+<polyline class="flow" data-flow="m3_led" points="692,672 692,790 692,790 692,810 674,823 674,837 692,850 692,870"/>
+<polyline class="flow weak" data-flow="m3_base" points="70,122 70,130 480,130 480,245 402,245 402,290 578,290 578,580 485,580 485,830 590,830 650,830 672,830 692,850 692,870"/>
+<polyline class="flow weak" data-flow="m3_base" points="70,122 70,130 550,130 550,245 402,245 402,290 578,290 578,580 485,580 485,830 590,830 650,830 672,830 692,850 692,870"/>
+<polyline class="flow weak" data-flow="m4_charge" points="70,122 70,130 137,130 137,250 137,270 119,283 119,297 137,310 137,330 137,400 180,400 180,580 15,580 15,830 190,830 235,830 385,830 407,830 427,850 427,870"/>
+<polyline class="flow" data-flow="m5_led1" points="820,682 820,690 900,690 1050,690 1050,850 1002,850 1002,860 1002,880 984,893 984,907 1002,920 1002,940 1002,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_base1" points="820,682 820,690 900,690 940,690 940,900 960,900 982,900 1002,920 1002,940 1002,1000 1127,1000"/>
+<polyline class="flow" data-flow="m5_led2" points="820,682 820,690 900,690 1300,690 1300,850 1252,850 1252,860 1252,880 1234,893 1234,907 1252,920 1252,940 1252,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_base2" points="820,682 820,690 900,690 1190,690 1190,900 1210,900 1232,900 1252,920 1252,940 1252,1000 1127,1000"/>
+<polyline class="flow" data-flow="m5_led3" points="820,682 820,690 900,690 1550,690 1550,850 1502,850 1502,860 1502,880 1484,893 1484,907 1502,920 1502,940 1502,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_base3" points="820,682 820,690 900,690 1440,690 1440,900 1460,900 1482,900 1502,920 1502,940 1502,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_rc1" points="820,682 820,690 900,690 940,690 940,900 910,900 870,900 870,1060 1590,1060 1590,850 1502,850 1502,860 1502,880 1484,893 1484,907 1502,920 1502,940 1502,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_rc2" points="820,682 820,690 900,690 1190,690 1190,900 1130,900 1090,900 1090,850 1002,850 1002,860 1002,880 984,893 984,907 1002,920 1002,940 1002,1000 1127,1000"/>
+<polyline class="flow weak" data-flow="m5_rc3" points="820,682 820,690 900,690 1440,690 1440,900 1380,900 1340,900 1340,850 1252,850 1252,860 1252,880 1234,893 1234,907 1252,920 1252,940 1252,1000 1127,1000"/>
+</svg></div>
+<h2><span class="zh">二、合成总图：所有模块接在同一条电源线上</span><span class="en">2. Combined schematic: every module on one supply rail</span></h2>
+<div class="fig big"><svg viewBox="0 0 2800 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Combined schematic"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker>
+<marker id="arrs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--wire)"/></marker>
+</defs>
+<rect class="zone" x="40" y="40" width="560" height="700" rx="12" style="--m:var(--m1)"/>
+<text class="ztag zh" x="52" y="66" text-anchor="start" style="--m:var(--m1)">模块 1 · 光控 Mode 1（暗 → 白灯亮）</text>
+<text class="ztag en" x="52" y="66" text-anchor="start" style="--m:var(--m1)">Module 1 · light, Mode 1 (dark → white on)</text>
+<rect class="zone" x="620" y="40" width="220" height="700" rx="12" style="--m:var(--m3)"/>
+<text class="ztag zh" x="632" y="66" text-anchor="start" style="--m:var(--m3)">模块 3 · 反相指示</text>
+<text class="ztag en" x="632" y="66" text-anchor="start" style="--m:var(--m3)">Module 3 · indicator</text>
+<rect class="zone" x="860" y="40" width="340" height="700" rx="12" style="--m:var(--m4)"/>
+<text class="ztag zh" x="872" y="66" text-anchor="start" style="--m:var(--m4)">模块 4 · 延时渐灭</text>
+<text class="ztag en" x="872" y="66" text-anchor="start" style="--m:var(--m4)">Module 4 · fade delay</text>
+<rect class="zone" x="1220" y="40" width="560" height="700" rx="12" style="--m:var(--m2)"/>
+<text class="ztag zh" x="1232" y="66" text-anchor="start" style="--m:var(--m2)">模块 2 · 光控 Mode 2（亮 → 红灯亮）</text>
+<text class="ztag en" x="1232" y="66" text-anchor="start" style="--m:var(--m2)">Module 2 · light, Mode 2 (bright → red on)</text>
+<rect class="zone" x="1795" y="40" width="150" height="700" rx="12" style="--m:var(--m6)"/>
+<text class="ztag zh" x="1807" y="66" text-anchor="start" style="--m:var(--m6)">模块 6 · PIR</text>
+<text class="ztag en" x="1807" y="66" text-anchor="start" style="--m:var(--m6)">Module 6 · PIR</text>
+<rect class="zone" x="1955" y="40" width="835" height="700" rx="12" style="--m:var(--m5)"/>
+<text class="ztag zh" x="1967" y="66" text-anchor="start" style="--m:var(--m5)">模块 5 · RGB 环形振荡</text>
+<text class="ztag en" x="1967" y="66" text-anchor="start" style="--m:var(--m5)">Module 5 · RGB ring oscillator</text>
+<polygon class="fill" points="53,104 67,104 60,93"/>
+<text class="rail" x="60" y="88" text-anchor="middle">+3.3 V</text>
+<polyline class="w" points="60,102 60,110 1960,110"/>
+<g class="part" data-id="m1_pt" tabindex="0" role="button" aria-label="模块 1 光敏三极管 PT1 · LTR-3208E / Module 1 phototransistor PT1 · LTR-3208E">
+<rect class="hit" x="80" y="220" width="95" height="100" rx="6"/>
+<circle class="body" cx="135" cy="270" r="22"/>
+<line class="w thick" x1="127" y1="256" x2="127" y2="284"/>
+<line class="w" x1="127" y1="263" x2="147" y2="250"/>
+<line class="w" x1="127" y1="277" x2="147" y2="290"/>
+<polyline class="w" points="147,250 147,230"/>
+<polyline class="w" points="147,290 147,310"/>
+<polygon class="fill" points="147,290 136,289 142,281"/>
+<line class="w thin" x1="89" y1="244" x2="109" y2="256" marker-end="url(#arrs)"/>
+<line class="w thin" x1="89" y1="256" x2="109" y2="268" marker-end="url(#arrs)"/>
+<text class="pin" x="151" y="243" text-anchor="start">C</text>
+<text class="pin" x="151" y="307" text-anchor="start">E</text>
+<text class="badge" data-q="m1_pt" x="163" y="292"></text>
+</g>
+<text class="lbl" x="52" y="322" text-anchor="start">PT1</text>
+<text class="lbl" x="52" y="339" text-anchor="start">LTR-3208E</text>
+<polyline class="w" points="147,230 147,110"/>
+<circle class="dot" cx="147" cy="110" r="3.6"/>
+<polyline class="w" points="147,310 147,380 225,380"/>
+<circle class="dot" cx="190" cy="380" r="3.6"/>
+<text class="node" x="100" y="405" text-anchor="start">node B</text>
+<text class="nodev" data-node="B" x="100" y="422"></text>
+<g class="part" data-id="m1_r5k" tabindex="0" role="button" aria-label="模块 1 上拉电阻 5 kΩ / Module 1 · 5 kΩ pull-up">
+<rect class="hit" x="245" y="155" width="65" height="95" rx="6"/>
+<polyline class="w" points="267,110 267,170"/>
+<polyline class="w" points="267,170 275,175.41666666666666 259,186.25 275,197.08333333333334 259,207.91666666666669 275,218.75 259,229.58333333333334 267,235"/>
+</g>
+<circle class="dot" cx="267" cy="110" r="3.6"/>
+<text class="val" x="280" y="208" text-anchor="start">5 kΩ</text>
+<polyline class="w" points="267,235 267,340"/>
+<g class="part" data-id="m1_q1" tabindex="0" role="button" aria-label="模块 1 第 1 颗 · MJE340（NPN） / Module 1 · 1st transistor · MJE340 (NPN)">
+<rect class="hit" x="220" y="335" width="150" height="90" rx="6"/>
+<circle class="body" cx="255" cy="380" r="22"/>
+<line class="w thick" x1="247" y1="366" x2="247" y2="394"/>
+<line class="w" x1="247" y1="373" x2="267" y2="360"/>
+<line class="w" x1="247" y1="387" x2="267" y2="400"/>
+<polyline class="w" points="267,360 267,340"/>
+<polyline class="w" points="267,400 267,420"/>
+<polygon class="fill" points="267,400 256,399 262,391"/>
+<polyline class="w" points="225,380 247,380"/>
+<text class="pin" x="228" y="375" text-anchor="end">B</text>
+<text class="pin" x="271" y="353" text-anchor="start">C</text>
+<text class="pin" x="271" y="417" text-anchor="start">E</text>
+<text class="lbl zh" x="283" y="384" text-anchor="start">第1颗 MJE340</text>
+<text class="lbl en" x="283" y="384" text-anchor="start">1st MJE340</text>
+<text class="badge" data-q="m1_q1" x="283" y="402"></text>
+</g>
+<polyline class="w" points="267,420 267,428"/>
+<line class="w" x1="253" y1="428" x2="281" y2="428"/>
+<line class="w" x1="258" y1="433" x2="276" y2="433"/>
+<line class="w" x1="263" y1="438" x2="271" y2="438"/>
+<circle class="dot" cx="267" cy="320" r="3.6"/>
+<polyline class="w" points="267,320 370,320"/>
+<g class="part" data-id="m1_q2" tabindex="0" role="button" aria-label="模块 1 第 2 颗 · MJE340（NPN） / Module 1 · 2nd transistor · MJE340 (NPN)">
+<rect class="hit" x="365" y="290" width="155" height="70" rx="6"/>
+<circle class="body" cx="400" cy="320" r="22"/>
+<line class="w thick" x1="392" y1="306" x2="392" y2="334"/>
+<line class="w" x1="392" y1="313" x2="412" y2="300"/>
+<line class="w" x1="392" y1="327" x2="412" y2="340"/>
+<polyline class="w" points="412,300 412,280"/>
+<polyline class="w" points="412,340 412,360"/>
+<polygon class="fill" points="412,340 401,339 407,331"/>
+<polyline class="w" points="370,320 392,320"/>
+<text class="pin" x="373" y="315" text-anchor="end">B</text>
+<text class="pin" x="416" y="293" text-anchor="start">C</text>
+<text class="pin" x="416" y="357" text-anchor="start">E</text>
+<text class="lbl zh" x="428" y="324" text-anchor="start">第2颗 MJE340</text>
+<text class="lbl en" x="428" y="324" text-anchor="start">2nd MJE340</text>
+<text class="badge" data-q="m1_q2" x="428" y="342"></text>
+</g>
+<polyline class="w" points="412,360 412,368"/>
+<line class="w" x1="398" y1="368" x2="426" y2="368"/>
+<line class="w" x1="403" y1="373" x2="421" y2="373"/>
+<line class="w" x1="408" y1="378" x2="416" y2="378"/>
+<circle class="dot" cx="490" cy="110" r="3.6"/>
+<g class="part" data-id="m1_r50" tabindex="0" role="button" aria-label="模块 1 限流电阻 50 Ω ×2 / Module 1 · 50 Ω resistors ×2">
+<rect class="hit" x="476" y="115" width="28" height="53" rx="6"/>
+<polyline class="w" points="490,110 490,120"/>
+<polyline class="w" points="490,120 498,123.75 482,131.25 498,138.75 482,146.25 498,153.75 482,161.25 490,165"/>
+</g>
+<text class="val" x="478" y="148" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m1_led" tabindex="0" role="button" aria-label="模块 1 白灯 ×2 / Module 1 · white LEDs ×2">
+<rect class="hit" x="472" y="170" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m1w" cx="490" cy="195.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m1w" style="--c:#F4D35E" points="480,187.0 500,187.0 490,203.0"/>
+<line class="w" x1="480" y1="203.0" x2="500" y2="203.0"/>
+<polyline class="w" points="490,165 490,187.0"/>
+<polyline class="w" points="490,203.0 490,225"/>
+<line class="w thin" x1="503" y1="189.0" x2="514" y2="181.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="503" y1="197.0" x2="514" y2="189.0" marker-end="url(#arrs)"/>
+</g>
+<circle class="dot" cx="560" cy="110" r="3.6"/>
+<g class="part" data-id="m1_r50" tabindex="0" role="button" aria-label="模块 1 限流电阻 50 Ω ×2 / Module 1 · 50 Ω resistors ×2">
+<rect class="hit" x="546" y="115" width="28" height="53" rx="6"/>
+<polyline class="w" points="560,110 560,120"/>
+<polyline class="w" points="560,120 568,123.75 552,131.25 568,138.75 552,146.25 568,153.75 552,161.25 560,165"/>
+</g>
+<text class="val" x="548" y="148" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m1_led" tabindex="0" role="button" aria-label="模块 1 白灯 ×2 / Module 1 · white LEDs ×2">
+<rect class="hit" x="542" y="170" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m1w" cx="560" cy="195.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m1w" style="--c:#F4D35E" points="550,187.0 570,187.0 560,203.0"/>
+<line class="w" x1="550" y1="203.0" x2="570" y2="203.0"/>
+<polyline class="w" points="560,165 560,187.0"/>
+<polyline class="w" points="560,203.0 560,225"/>
+<line class="w thin" x1="573" y1="189.0" x2="584" y2="181.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="573" y1="197.0" x2="584" y2="189.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="472" y="200" text-anchor="end">白灯 ×2</text>
+<text class="lbl en" x="472" y="200" text-anchor="end">white ×2</text>
+<polyline class="w" points="560,225 412,225 412,232"/>
+<circle class="dot" cx="490" cy="225" r="3.6"/>
+<g class="part" data-id="m1_pot" tabindex="0" role="button" aria-label="模块 1 亮度电位器 / Module 1 · brightness pot">
+<rect class="hit" x="392" y="228" width="43" height="38" rx="6"/>
+<polyline class="w dash" points="412,232 420,234.5 404,239.5 420,244.5 404,249.5 420,254.5 404,259.5 412,262"/>
+<line class="w dash" x1="398" y1="260" x2="428" y2="233" marker-end="url(#arr)"/>
+</g>
+<polyline class="w" points="412,262 412,280"/>
+<text class="note zh" x="436" y="248" text-anchor="start">亮度电位器</text>
+<text class="note en" x="436" y="248" text-anchor="start">brightness pot</text>
+<text class="note zh" x="436" y="264" text-anchor="start">（推断串在这里）</text>
+<text class="note en" x="436" y="264" text-anchor="start">(inferred, in series)</text>
+<circle class="dot" cx="412" cy="270" r="3.6"/>
+<text class="node" x="402" y="288" text-anchor="end">node A</text>
+<text class="nodev" data-node="A" x="356" y="306" text-anchor="end"></text>
+<g class="part" data-id="m2_pt" tabindex="0" role="button" aria-label="模块 2 光敏三极管 PT2 · LTR-3208E / Module 2 phototransistor PT2 · LTR-3208E">
+<rect class="hit" x="1260" y="220" width="95" height="100" rx="6"/>
+<circle class="body" cx="1315" cy="270" r="22"/>
+<line class="w thick" x1="1307" y1="256" x2="1307" y2="284"/>
+<line class="w" x1="1307" y1="263" x2="1327" y2="250"/>
+<line class="w" x1="1307" y1="277" x2="1327" y2="290"/>
+<polyline class="w" points="1327,250 1327,230"/>
+<polyline class="w" points="1327,290 1327,310"/>
+<polygon class="fill" points="1327,290 1316,289 1322,281"/>
+<line class="w thin" x1="1269" y1="244" x2="1289" y2="256" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1269" y1="256" x2="1289" y2="268" marker-end="url(#arrs)"/>
+<text class="pin" x="1331" y="243" text-anchor="start">C</text>
+<text class="pin" x="1331" y="307" text-anchor="start">E</text>
+<text class="badge" data-q="m2_pt" x="1343" y="292"></text>
+</g>
+<text class="lbl" x="1232" y="322" text-anchor="start">PT2</text>
+<text class="lbl" x="1232" y="339" text-anchor="start">LTR-3208E</text>
+<polyline class="w" points="1327,230 1327,110"/>
+<circle class="dot" cx="1327" cy="110" r="3.6"/>
+<polyline class="w" points="1327,310 1327,380 1405,380"/>
+<g class="part" data-id="m2_r5k" tabindex="0" role="button" aria-label="模块 2 上拉电阻 5 kΩ / Module 2 · 5 kΩ pull-up">
+<rect class="hit" x="1425" y="155" width="65" height="95" rx="6"/>
+<polyline class="w" points="1447,110 1447,170"/>
+<polyline class="w" points="1447,170 1455,175.41666666666666 1439,186.25 1455,197.08333333333334 1439,207.91666666666669 1455,218.75 1439,229.58333333333334 1447,235"/>
+</g>
+<circle class="dot" cx="1447" cy="110" r="3.6"/>
+<text class="val" x="1460" y="208" text-anchor="start">5 kΩ</text>
+<polyline class="w" points="1447,235 1447,340"/>
+<g class="part" data-id="m2_q3" tabindex="0" role="button" aria-label="模块 2 第 1 颗 · 2N2219A（NPN） / Module 2 · 1st transistor · 2N2219A (NPN)">
+<rect class="hit" x="1400" y="335" width="165" height="90" rx="6"/>
+<circle class="body" cx="1435" cy="380" r="22"/>
+<line class="w thick" x1="1427" y1="366" x2="1427" y2="394"/>
+<line class="w" x1="1427" y1="373" x2="1447" y2="360"/>
+<line class="w" x1="1427" y1="387" x2="1447" y2="400"/>
+<polyline class="w" points="1447,360 1447,340"/>
+<polyline class="w" points="1447,400 1447,420"/>
+<polygon class="fill" points="1447,400 1436,399 1442,391"/>
+<polyline class="w" points="1405,380 1427,380"/>
+<text class="pin" x="1408" y="375" text-anchor="end">B</text>
+<text class="pin" x="1451" y="353" text-anchor="start">C</text>
+<text class="pin" x="1451" y="417" text-anchor="start">E</text>
+<text class="lbl zh" x="1463" y="384" text-anchor="start">第1颗 2N2219A</text>
+<text class="lbl en" x="1463" y="384" text-anchor="start">1st 2N2219A</text>
+<text class="badge" data-q="m2_q3" x="1463" y="402"></text>
+</g>
+<polyline class="w" points="1447,420 1447,428"/>
+<line class="w" x1="1433" y1="428" x2="1461" y2="428"/>
+<line class="w" x1="1438" y1="433" x2="1456" y2="433"/>
+<line class="w" x1="1443" y1="438" x2="1451" y2="438"/>
+<circle class="dot" cx="1447" cy="320" r="3.6"/>
+<polyline class="w" points="1447,320 1550,320"/>
+<g class="part" data-id="m2_q4" tabindex="0" role="button" aria-label="模块 2 第 2 颗 · 2N2905A（PNP） / Module 2 · 2nd transistor · 2N2905A (PNP)">
+<rect class="hit" x="1545" y="290" width="220" height="70" rx="6"/>
+<circle class="body" cx="1580" cy="320" r="22"/>
+<line class="w thick" x1="1572" y1="306" x2="1572" y2="334"/>
+<line class="w" x1="1572" y1="313" x2="1592" y2="300"/>
+<line class="w" x1="1572" y1="327" x2="1592" y2="340"/>
+<polyline class="w" points="1592,300 1592,280"/>
+<polyline class="w" points="1592,340 1592,360"/>
+<polygon class="fill" points="1574,312 1582,303 1585,311"/>
+<polyline class="w" points="1550,320 1572,320"/>
+<text class="pin" x="1553" y="315" text-anchor="end">B</text>
+<text class="pin" x="1596" y="293" text-anchor="start">E</text>
+<text class="pin" x="1596" y="357" text-anchor="start">C</text>
+<text class="lbl zh" x="1608" y="324" text-anchor="start">第2颗 2N2905A（PNP）</text>
+<text class="lbl en" x="1608" y="324" text-anchor="start">2nd 2N2905A (PNP)</text>
+<text class="badge" data-q="m2_q4" x="1608" y="342"></text>
+</g>
+<polyline class="w" points="1592,360 1592,368"/>
+<line class="w" x1="1578" y1="368" x2="1606" y2="368"/>
+<line class="w" x1="1583" y1="373" x2="1601" y2="373"/>
+<line class="w" x1="1588" y1="378" x2="1596" y2="378"/>
+<circle class="dot" cx="1670" cy="110" r="3.6"/>
+<g class="part" data-id="m2_r50" tabindex="0" role="button" aria-label="模块 2 限流电阻 50 Ω ×2 / Module 2 · 50 Ω resistors ×2">
+<rect class="hit" x="1656" y="115" width="28" height="53" rx="6"/>
+<polyline class="w" points="1670,110 1670,120"/>
+<polyline class="w" points="1670,120 1678,123.75 1662,131.25 1678,138.75 1662,146.25 1678,153.75 1662,161.25 1670,165"/>
+</g>
+<text class="val" x="1658" y="148" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m2_led" tabindex="0" role="button" aria-label="模块 2 红灯 ×2（“BIG RED”） / Module 2 · red LEDs ×2 (“BIG RED”)">
+<rect class="hit" x="1652" y="170" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m2r" cx="1670" cy="195.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m2r" style="--c:#E5484D" points="1660,187.0 1680,187.0 1670,203.0"/>
+<line class="w" x1="1660" y1="203.0" x2="1680" y2="203.0"/>
+<polyline class="w" points="1670,165 1670,187.0"/>
+<polyline class="w" points="1670,203.0 1670,225"/>
+<line class="w thin" x1="1683" y1="189.0" x2="1694" y2="181.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1683" y1="197.0" x2="1694" y2="189.0" marker-end="url(#arrs)"/>
+</g>
+<circle class="dot" cx="1740" cy="110" r="3.6"/>
+<g class="part" data-id="m2_r50" tabindex="0" role="button" aria-label="模块 2 限流电阻 50 Ω ×2 / Module 2 · 50 Ω resistors ×2">
+<rect class="hit" x="1726" y="115" width="28" height="53" rx="6"/>
+<polyline class="w" points="1740,110 1740,120"/>
+<polyline class="w" points="1740,120 1748,123.75 1732,131.25 1748,138.75 1732,146.25 1748,153.75 1732,161.25 1740,165"/>
+</g>
+<text class="val" x="1728" y="148" text-anchor="end">50 Ω</text>
+<g class="part" data-id="m2_led" tabindex="0" role="button" aria-label="模块 2 红灯 ×2（“BIG RED”） / Module 2 · red LEDs ×2 (“BIG RED”)">
+<rect class="hit" x="1722" y="170" width="48" height="50" rx="6"/>
+<circle class="halo" data-led="m2r" cx="1740" cy="195.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m2r" style="--c:#E5484D" points="1730,187.0 1750,187.0 1740,203.0"/>
+<line class="w" x1="1730" y1="203.0" x2="1750" y2="203.0"/>
+<polyline class="w" points="1740,165 1740,187.0"/>
+<polyline class="w" points="1740,203.0 1740,225"/>
+<line class="w thin" x1="1753" y1="189.0" x2="1764" y2="181.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1753" y1="197.0" x2="1764" y2="189.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="1652" y="200" text-anchor="end">红灯 ×2</text>
+<text class="lbl en" x="1652" y="200" text-anchor="end">red ×2</text>
+<polyline class="w" points="1740,225 1592,225 1592,280"/>
+<circle class="dot" cx="1670" cy="225" r="3.6"/>
+<text class="star" x="1600" y="260" text-anchor="start">*</text>
+<text class="small zh" x="205" y="690" text-anchor="start">node B（PT1 发射极 = 第 1 颗基极）→ 模块 4</text>
+<text class="small en" x="205" y="690" text-anchor="start">node B (PT1 emitter = 1st transistor&#x27;s base) → module 4</text>
+<text class="small zh" x="470" y="290" text-anchor="start">node A → 模块 3</text>
+<text class="small en" x="470" y="290" text-anchor="start">node A → module 3</text>
+<circle class="dot" cx="752" cy="110" r="3.6"/>
+<polyline class="w" points="412,270 650,270"/>
+<g class="part" data-id="m3_rb" tabindex="0" role="button" aria-label="模块 3 基极电阻 R / Module 3 · base resistor R">
+<rect class="hit" x="645" y="255" width="55" height="30" rx="6"/>
+<polyline class="w" points="650,270 653.75,262 661.25,278 668.75,262 676.25,278 683.75,262 691.25,278 695,270"/>
+</g>
+<text class="val" x="667" y="297" text-anchor="start">R</text>
+<polyline class="w" points="695,270 710,270"/>
+<g class="part" data-id="m3_q" tabindex="0" role="button" aria-label="模块 3 三极管 Q（NPN） / Module 3 · transistor Q (NPN)">
+<rect class="hit" x="705" y="225" width="100" height="90" rx="6"/>
+<circle class="body" cx="740" cy="270" r="22"/>
+<line class="w thick" x1="732" y1="256" x2="732" y2="284"/>
+<line class="w" x1="732" y1="263" x2="752" y2="250"/>
+<line class="w" x1="732" y1="277" x2="752" y2="290"/>
+<polyline class="w" points="752,250 752,230"/>
+<polyline class="w" points="752,290 752,310"/>
+<polygon class="fill" points="752,290 741,289 747,281"/>
+<polyline class="w" points="710,270 732,270"/>
+<text class="pin" x="713" y="265" text-anchor="end">B</text>
+<text class="pin" x="756" y="243" text-anchor="start">C</text>
+<text class="pin" x="756" y="307" text-anchor="start">E</text>
+<text class="lbl zh" x="768" y="274" text-anchor="start">Q</text>
+<text class="lbl en" x="768" y="274" text-anchor="start">Q</text>
+<text class="badge" data-q="m3_q" x="768" y="292"></text>
+</g>
+<polyline class="w" points="752,310 752,318"/>
+<line class="w" x1="738" y1="318" x2="766" y2="318"/>
+<line class="w" x1="743" y1="323" x2="761" y2="323"/>
+<line class="w" x1="748" y1="328" x2="756" y2="328"/>
+<g class="part" data-id="m3_rl" tabindex="0" role="button" aria-label="模块 3 红灯限流电阻 R / Module 3 · LED resistor R">
+<rect class="hit" x="738" y="112" width="28" height="50" rx="6"/>
+<polyline class="w" points="752,110 752,115"/>
+<polyline class="w" points="752,115 760,118.58333333333333 744,125.75 760,132.91666666666666 744,140.08333333333334 760,147.25 744,154.41666666666669 752,158"/>
+</g>
+<text class="val" x="765" y="142" text-anchor="start">R</text>
+<g class="part" data-id="m3_led" tabindex="0" role="button" aria-label="模块 3 上面那颗红灯 / Module 3 · upper red LED">
+<rect class="hit" x="733" y="160" width="52" height="66" rx="6"/>
+<circle class="halo" data-led="m3r" cx="752" cy="194.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m3r" style="--c:#E5484D" points="742,186.0 762,186.0 752,202.0"/>
+<line class="w" x1="742" y1="202.0" x2="762" y2="202.0"/>
+<polyline class="w" points="752,158 752,186.0"/>
+<polyline class="w" points="752,202.0 752,230"/>
+<line class="w thin" x1="765" y1="188.0" x2="776" y2="180.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="765" y1="196.0" x2="776" y2="188.0" marker-end="url(#arrs)"/>
+</g>
+<text class="lbl zh" x="735" y="200" text-anchor="end">上面那颗红灯</text>
+<text class="lbl en" x="735" y="200" text-anchor="end">upper red LED</text>
+<polyline class="w" points="190,380 190,700 900,700 900,470"/>
+<g class="part" data-id="m4_rin" tabindex="0" role="button" aria-label="模块 4 输入电阻 R / Module 4 · input resistor R">
+<rect class="hit" x="895" y="455" width="55" height="30" rx="6"/>
+<polyline class="w" points="900,470 903.75,462 911.25,478 918.75,462 926.25,478 933.75,462 941.25,478 945,470"/>
+</g>
+<text class="val" x="917" y="452" text-anchor="start">R</text>
+<polyline class="w" points="945,470 1000,470"/>
+<circle class="dot" cx="975" cy="470" r="3.6"/>
+<g class="part" data-id="m4_cap" tabindex="0" role="button" aria-label="模块 4 极性电容 ×2（并联） / Module 4 · polarized capacitors ×2 (parallel)">
+<rect class="hit" x="925" y="488" width="100" height="72" rx="6"/>
+<polyline class="w" points="975,470 975,492"/>
+<polyline class="w" points="950,492 1000,492"/>
+<polyline class="w" points="950,492 950,512.0"/>
+<line class="w thick" x1="939" y1="512.0" x2="961" y2="512.0"/>
+<path class="w thick nofill" d="M939,523.0 Q950,517.0 961,523.0"/>
+<polyline class="w" points="950,520.0 950,540"/>
+<text class="plus" x="930" y="510.0" text-anchor="start">+</text>
+<polyline class="w" points="1000,492 1000,512.0"/>
+<line class="w thick" x1="989" y1="512.0" x2="1011" y2="512.0"/>
+<path class="w thick nofill" d="M989,523.0 Q1000,517.0 1011,523.0"/>
+<polyline class="w" points="1000,520.0 1000,540"/>
+<text class="plus" x="980" y="510.0" text-anchor="start">+</text>
+<polyline class="w" points="950,540 1000,540"/>
+</g>
+<circle class="dot" cx="975" cy="492" r="3.6"/>
+<circle class="dot" cx="975" cy="540" r="3.6"/>
+<polyline class="w" points="975,540 975,570"/>
+<polyline class="w" points="975,570 975,578"/>
+<line class="w" x1="961" y1="578" x2="989" y2="578"/>
+<line class="w" x1="966" y1="583" x2="984" y2="583"/>
+<line class="w" x1="971" y1="588" x2="979" y2="588"/>
+<text class="lbl zh" x="1018" y="556" text-anchor="start">极性电容 ×2</text>
+<text class="lbl en" x="1018" y="556" text-anchor="start">C ×2 (polarized)</text>
+<g class="part" data-id="m4_rr" tabindex="0" role="button" aria-label="模块 4 放电电阻 R + R / Module 4 · discharge resistors R + R">
+<rect class="hit" x="995" y="452" width="90" height="33" rx="6"/>
+<polyline class="w" points="1000,470 1002.9166666666666,462 1008.75,478 1014.5833333333334,462 1020.4166666666666,478 1026.25,462 1032.0833333333333,478 1035,470"/>
+<polyline class="w" points="1035,470 1043,470"/>
+<polyline class="w" points="1043,470 1045.9166666666667,462 1051.75,478 1057.5833333333333,462 1063.4166666666667,478 1069.25,462 1075.0833333333333,478 1078,470"/>
+</g>
+<text class="val" x="1030" y="452" text-anchor="start">R  R</text>
+<polyline class="w" points="1078,470 1095,470"/>
+<g class="part" data-id="m4_q" tabindex="0" role="button" aria-label="模块 4 三极管 Q（NPN） / Module 4 · transistor Q (NPN)">
+<rect class="hit" x="1090" y="425" width="100" height="90" rx="6"/>
+<circle class="body" cx="1125" cy="470" r="22"/>
+<line class="w thick" x1="1117" y1="456" x2="1117" y2="484"/>
+<line class="w" x1="1117" y1="463" x2="1137" y2="450"/>
+<line class="w" x1="1117" y1="477" x2="1137" y2="490"/>
+<polyline class="w" points="1137,450 1137,430"/>
+<polyline class="w" points="1137,490 1137,510"/>
+<polygon class="fill" points="1137,490 1126,489 1132,481"/>
+<polyline class="w" points="1095,470 1117,470"/>
+<text class="pin" x="1098" y="465" text-anchor="end">B</text>
+<text class="pin" x="1141" y="443" text-anchor="start">C</text>
+<text class="pin" x="1141" y="507" text-anchor="start">E</text>
+<text class="lbl zh" x="1153" y="474" text-anchor="start">Q</text>
+<text class="lbl en" x="1153" y="474" text-anchor="start">Q</text>
+<text class="badge" data-q="m4_q" x="1153" y="492"></text>
+</g>
+<polyline class="w" points="1137,510 1137,518"/>
+<line class="w" x1="1123" y1="518" x2="1151" y2="518"/>
+<line class="w" x1="1128" y1="523" x2="1146" y2="523"/>
+<line class="w" x1="1133" y1="528" x2="1141" y2="528"/>
+<circle class="dot" cx="1137" cy="110" r="3.6"/>
+<g class="part" data-id="m4_rl" tabindex="0" role="button" aria-label="模块 4 红灯限流电阻 R / Module 4 · LED resistor R">
+<rect class="hit" x="1123" y="112" width="28" height="50" rx="6"/>
+<polyline class="w" points="1137,110 1137,115"/>
+<polyline class="w" points="1137,115 1145,118.58333333333333 1129,125.75 1145,132.91666666666666 1129,140.08333333333334 1145,147.25 1129,154.41666666666669 1137,158"/>
+</g>
+<text class="val" x="1150" y="142" text-anchor="start">R</text>
+<g class="part" data-id="m4_led" tabindex="0" role="button" aria-label="模块 4 下面那颗红灯 / Module 4 · lower red LED">
+<rect class="hit" x="1118" y="160" width="52" height="66" rx="6"/>
+<circle class="halo" data-led="m4r" cx="1137" cy="194.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m4r" style="--c:#E5484D" points="1127,186.0 1147,186.0 1137,202.0"/>
+<line class="w" x1="1127" y1="202.0" x2="1147" y2="202.0"/>
+<polyline class="w" points="1137,158 1137,186.0"/>
+<polyline class="w" points="1137,202.0 1137,230"/>
+<line class="w thin" x1="1150" y1="188.0" x2="1161" y2="180.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1150" y1="196.0" x2="1161" y2="188.0" marker-end="url(#arrs)"/>
+</g>
+<polyline class="w" points="1137,230 1137,430"/>
+<text class="lbl zh" x="1120" y="200" text-anchor="end">下面那颗红灯</text>
+<text class="lbl en" x="1120" y="200" text-anchor="end">lower red LED</text>
+<circle class="dot" cx="1840" cy="110" r="3.6"/>
+<polyline class="w" points="1840,110 1840,138"/>
+<g class="part" data-id="m6_pir" tabindex="0" role="button" aria-label="PIR 人体红外感应模块 / PIR motion-sensor module">
+<rect class="hit" x="1810" y="136" width="60" height="48" rx="6"/>
+<circle class="body" cx="1840" cy="160" r="22"/>
+<text class="lbl" x="1840" y="165" text-anchor="middle">PIR</text>
+<text class="pin" x="1812" y="146" text-anchor="start">+</text>
+<text class="pin" x="1812" y="186" text-anchor="start">−</text>
+</g>
+<text class="badge" data-q="m6_pir" x="1868" y="168"></text>
+<g class="part" data-id="m6_led" tabindex="0" role="button" aria-label="模块 6 白灯 / Module 6 · white LED">
+<rect class="hit" x="1822" y="186" width="48" height="70" rx="6"/>
+<circle class="halo" data-led="m6w" cx="1840" cy="222.0" r="17" style="--c:#F4D35E"/>
+<polygon class="ledbody" data-led="m6w" style="--c:#F4D35E" points="1830,214.0 1850,214.0 1840,230.0"/>
+<line class="w" x1="1830" y1="230.0" x2="1850" y2="230.0"/>
+<polyline class="w" points="1840,182 1840,214.0"/>
+<polyline class="w" points="1840,230.0 1840,262"/>
+<line class="w thin" x1="1853" y1="216.0" x2="1864" y2="208.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="1853" y1="224.0" x2="1864" y2="216.0" marker-end="url(#arrs)"/>
+</g>
+<polyline class="w" points="1840,262 1840,270"/>
+<line class="w" x1="1826" y1="270" x2="1854" y2="270"/>
+<line class="w" x1="1831" y1="275" x2="1849" y2="275"/>
+<line class="w" x1="1836" y1="280" x2="1844" y2="280"/>
+<text class="lbl zh" x="1874" y="232" text-anchor="start">白灯</text>
+<text class="lbl en" x="1874" y="232" text-anchor="start">white</text>
+<text class="small zh" x="1806" y="320" text-anchor="start">原图两端画法</text>
+<text class="small en" x="1806" y="320" text-anchor="start">slide&#x27;s 2-pin form</text>
+<text class="small zh" x="1806" y="338" text-anchor="start">（3 针接法见图一）</text>
+<text class="small en" x="1806" y="338" text-anchor="start">(3-pin: Figure 1)</text>
+<polyline class="w" points="1960,110 1960,150 1980,150"/>
+<g class="part" data-id="m5_ra" tabindex="0" role="button" aria-label="模块 5 R_A 电位器：调亮度（amplitude） / Module 5 · R_A pot: brightness (amplitude)">
+<rect class="hit" x="1972" y="130" width="78" height="40" rx="6"/>
+<polyline class="w" points="1980,150 1985.0,142 1995.0,158 2005.0,142 2015.0,158 2025.0,142 2035.0,158 2040,150"/>
+<line class="w" x1="1988" y1="166" x2="2032" y2="132" marker-end="url(#arr)"/>
+</g>
+<polyline class="w" points="2040,150 2630,150"/>
+<circle class="dot" cx="2060" cy="150" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="2046" y="190" width="28" height="80" rx="6"/>
+<polyline class="w" points="2060,150 2060,200"/>
+<polyline class="w" points="2060,200 2068,205.0 2052,215.0 2068,225.0 2052,235.0 2068,245.0 2052,255.0 2060,260"/>
+</g>
+<polyline class="w" points="2060,260 2060,360 2080,360"/>
+<text class="val" x="2048" y="225" text-anchor="end">R1</text>
+<text class="val" x="2048" y="242" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="2075" y="315" width="95" height="90" rx="6"/>
+<circle class="body" cx="2110" cy="360" r="22"/>
+<line class="w thick" x1="2102" y1="346" x2="2102" y2="374"/>
+<line class="w" x1="2102" y1="353" x2="2122" y2="340"/>
+<line class="w" x1="2102" y1="367" x2="2122" y2="380"/>
+<polyline class="w" points="2122,340 2122,320"/>
+<polyline class="w" points="2122,380 2122,400"/>
+<polygon class="fill" points="2122,380 2111,379 2117,371"/>
+<polyline class="w" points="2080,360 2102,360"/>
+<text class="pin" x="2083" y="355" text-anchor="end">B</text>
+<text class="pin" x="2126" y="333" text-anchor="start">C</text>
+<text class="pin" x="2126" y="397" text-anchor="start">E</text>
+<text class="lbl zh" x="2138" y="364" text-anchor="start">Q1</text>
+<text class="lbl en" x="2138" y="364" text-anchor="start">Q1</text>
+<text class="badge" data-q="m5q1" x="2138" y="382"></text>
+</g>
+<polyline class="w" points="2122,400 2122,450"/>
+<circle class="dot" cx="2060" cy="360" r="3.6"/>
+<circle class="dot" cx="2170" cy="150" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="2152" y="160" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5g" cx="2170" cy="180.0" r="17" style="--c:#2FA84F"/>
+<polygon class="ledbody" data-led="m5g" style="--c:#2FA84F" points="2160,172.0 2180,172.0 2170,188.0"/>
+<line class="w" x1="2160" y1="188.0" x2="2180" y2="188.0"/>
+<polyline class="w" points="2170,150 2170,172.0"/>
+<polyline class="w" points="2170,188.0 2170,210"/>
+<line class="w thin" x1="2183" y1="174.0" x2="2194" y2="166.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="2183" y1="182.0" x2="2194" y2="174.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="2200" y="178" text-anchor="start">LED1</text>
+<text class="col" x="2200" y="197" style="fill:var(--m4)">G</text>
+<g class="part" data-id="m5_s12" tabindex="0" role="button" aria-label="模块 5 开关 S1、S2（绿、蓝） / Module 5 · switches S1, S2 (green, blue)">
+<rect class="hit" x="2160" y="210" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="2170" cy="216" r="3"/>
+<circle class="pin-o" cx="2170" cy="246" r="3"/>
+<line class="w dash" x1="2170" y1="246" x2="2171" y2="219"/>
+<polyline class="w dash" points="2170,210 2170,213"/>
+<polyline class="w dash" points="2170,249 2170,252"/>
+</g>
+<text class="val" x="2188" y="240" text-anchor="start">S1</text>
+<polyline class="w" points="2170,252 2170,310"/>
+<polyline class="w" points="2122,320 2122,310 2170,310"/>
+<circle class="dot" cx="2170" cy="310" r="3.6"/>
+<polyline class="w" points="2170,310 2210,310 2210,360 2218,360"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="2212" y="340" width="44" height="40" rx="6"/>
+<polyline class="w" points="2218,360 2230.0,360"/>
+<line class="w thick" x1="2230.0" y1="349" x2="2230.0" y2="371"/>
+<path class="w thick nofill" d="M2241.0,349 Q2235.0,360 2241.0,371"/>
+<polyline class="w" points="2238.0,360 2250,360"/>
+<text class="plus" x="2219.0" y="348" text-anchor="start">+</text>
+</g>
+<text class="val" x="2220" y="393" text-anchor="start">C2</text>
+<polyline class="w" points="2250,360 2290,360"/>
+<circle class="dot" cx="2290" cy="150" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="2276" y="190" width="28" height="80" rx="6"/>
+<polyline class="w" points="2290,150 2290,200"/>
+<polyline class="w" points="2290,200 2298,205.0 2282,215.0 2298,225.0 2282,235.0 2298,245.0 2282,255.0 2290,260"/>
+</g>
+<polyline class="w" points="2290,260 2290,360 2310,360"/>
+<text class="val" x="2278" y="225" text-anchor="end">R2</text>
+<text class="val" x="2278" y="242" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="2305" y="315" width="95" height="90" rx="6"/>
+<circle class="body" cx="2340" cy="360" r="22"/>
+<line class="w thick" x1="2332" y1="346" x2="2332" y2="374"/>
+<line class="w" x1="2332" y1="353" x2="2352" y2="340"/>
+<line class="w" x1="2332" y1="367" x2="2352" y2="380"/>
+<polyline class="w" points="2352,340 2352,320"/>
+<polyline class="w" points="2352,380 2352,400"/>
+<polygon class="fill" points="2352,380 2341,379 2347,371"/>
+<polyline class="w" points="2310,360 2332,360"/>
+<text class="pin" x="2313" y="355" text-anchor="end">B</text>
+<text class="pin" x="2356" y="333" text-anchor="start">C</text>
+<text class="pin" x="2356" y="397" text-anchor="start">E</text>
+<text class="lbl zh" x="2368" y="364" text-anchor="start">Q2</text>
+<text class="lbl en" x="2368" y="364" text-anchor="start">Q2</text>
+<text class="badge" data-q="m5q2" x="2368" y="382"></text>
+</g>
+<polyline class="w" points="2352,400 2352,450"/>
+<circle class="dot" cx="2290" cy="360" r="3.6"/>
+<circle class="dot" cx="2400" cy="150" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="2382" y="160" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5b" cx="2400" cy="180.0" r="17" style="--c:#2F6FD6"/>
+<polygon class="ledbody" data-led="m5b" style="--c:#2F6FD6" points="2390,172.0 2410,172.0 2400,188.0"/>
+<line class="w" x1="2390" y1="188.0" x2="2410" y2="188.0"/>
+<polyline class="w" points="2400,150 2400,172.0"/>
+<polyline class="w" points="2400,188.0 2400,210"/>
+<line class="w thin" x1="2413" y1="174.0" x2="2424" y2="166.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="2413" y1="182.0" x2="2424" y2="174.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="2430" y="178" text-anchor="start">LED2</text>
+<text class="col" x="2430" y="197" style="fill:var(--m2)">B</text>
+<g class="part" data-id="m5_s12" tabindex="0" role="button" aria-label="模块 5 开关 S1、S2（绿、蓝） / Module 5 · switches S1, S2 (green, blue)">
+<rect class="hit" x="2390" y="210" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="2400" cy="216" r="3"/>
+<circle class="pin-o" cx="2400" cy="246" r="3"/>
+<line class="w dash" x1="2400" y1="246" x2="2401" y2="219"/>
+<polyline class="w dash" points="2400,210 2400,213"/>
+<polyline class="w dash" points="2400,249 2400,252"/>
+</g>
+<text class="val" x="2418" y="240" text-anchor="start">S2</text>
+<polyline class="w" points="2400,252 2400,310"/>
+<polyline class="w" points="2352,320 2352,310 2400,310"/>
+<circle class="dot" cx="2400" cy="310" r="3.6"/>
+<polyline class="w" points="2400,310 2440,310 2440,360 2448,360"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="2442" y="340" width="44" height="40" rx="6"/>
+<polyline class="w" points="2448,360 2460.0,360"/>
+<line class="w thick" x1="2460.0" y1="349" x2="2460.0" y2="371"/>
+<path class="w thick nofill" d="M2471.0,349 Q2465.0,360 2471.0,371"/>
+<polyline class="w" points="2468.0,360 2480,360"/>
+<text class="plus" x="2449.0" y="348" text-anchor="start">+</text>
+</g>
+<text class="val" x="2450" y="393" text-anchor="start">C3</text>
+<polyline class="w" points="2480,360 2520,360"/>
+<circle class="dot" cx="2520" cy="150" r="3.6"/>
+<g class="part" data-id="m5_r" tabindex="0" role="button" aria-label="模块 5 偏置电阻 20 kΩ ×3（R1–R3） / Module 5 · 20 kΩ bias resistors ×3 (R1–R3)">
+<rect class="hit" x="2506" y="190" width="28" height="80" rx="6"/>
+<polyline class="w" points="2520,150 2520,200"/>
+<polyline class="w" points="2520,200 2528,205.0 2512,215.0 2528,225.0 2512,235.0 2528,245.0 2512,255.0 2520,260"/>
+</g>
+<polyline class="w" points="2520,260 2520,360 2540,360"/>
+<text class="val" x="2508" y="225" text-anchor="end">R3</text>
+<text class="val" x="2508" y="242" text-anchor="end">20 kΩ</text>
+<g class="part" data-id="m5_q" tabindex="0" role="button" aria-label="模块 5 三极管 Q1–Q3（MJE340） / Module 5 · transistors Q1–Q3 (MJE340)">
+<rect class="hit" x="2535" y="315" width="95" height="90" rx="6"/>
+<circle class="body" cx="2570" cy="360" r="22"/>
+<line class="w thick" x1="2562" y1="346" x2="2562" y2="374"/>
+<line class="w" x1="2562" y1="353" x2="2582" y2="340"/>
+<line class="w" x1="2562" y1="367" x2="2582" y2="380"/>
+<polyline class="w" points="2582,340 2582,320"/>
+<polyline class="w" points="2582,380 2582,400"/>
+<polygon class="fill" points="2582,380 2571,379 2577,371"/>
+<polyline class="w" points="2540,360 2562,360"/>
+<text class="pin" x="2543" y="355" text-anchor="end">B</text>
+<text class="pin" x="2586" y="333" text-anchor="start">C</text>
+<text class="pin" x="2586" y="397" text-anchor="start">E</text>
+<text class="lbl zh" x="2598" y="364" text-anchor="start">Q3</text>
+<text class="lbl en" x="2598" y="364" text-anchor="start">Q3</text>
+<text class="badge" data-q="m5q3" x="2598" y="382"></text>
+</g>
+<polyline class="w" points="2582,400 2582,450"/>
+<circle class="dot" cx="2520" cy="360" r="3.6"/>
+<g class="part" data-id="m5_led" tabindex="0" role="button" aria-label="模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红） / Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)">
+<rect class="hit" x="2612" y="160" width="50" height="50" rx="6"/>
+<circle class="halo" data-led="m5r" cx="2630" cy="180.0" r="17" style="--c:#E5484D"/>
+<polygon class="ledbody" data-led="m5r" style="--c:#E5484D" points="2620,172.0 2640,172.0 2630,188.0"/>
+<line class="w" x1="2620" y1="188.0" x2="2640" y2="188.0"/>
+<polyline class="w" points="2630,150 2630,172.0"/>
+<polyline class="w" points="2630,188.0 2630,210"/>
+<line class="w thin" x1="2643" y1="174.0" x2="2654" y2="166.0" marker-end="url(#arrs)"/>
+<line class="w thin" x1="2643" y1="182.0" x2="2654" y2="174.0" marker-end="url(#arrs)"/>
+</g>
+<text class="small" x="2660" y="178" text-anchor="start">LED3</text>
+<text class="col" x="2660" y="197" style="fill:var(--m5)">R</text>
+<g class="part" data-id="m5_s3" tabindex="0" role="button" aria-label="模块 5 开关 switch3（红色那一路） / Module 5 · switch3 (red channel)">
+<rect class="hit" x="2620" y="210" width="38" height="45" rx="6"/>
+<circle class="pin-o" cx="2630" cy="216" r="3"/>
+<circle class="pin-o" cx="2630" cy="246" r="3"/>
+<line class="w" x1="2630" y1="246" x2="2631" y2="219"/>
+<polyline class="w" points="2630,210 2630,213"/>
+<polyline class="w" points="2630,249 2630,252"/>
+</g>
+<text class="val" x="2648" y="240" text-anchor="start">switch3</text>
+<g class="part" data-id="m5_rb" tabindex="0" role="button" aria-label="模块 5 R_B 电位器：调频率 / Module 5 · R_B pot: frequency">
+<rect class="hit" x="2612" y="252" width="48" height="48" rx="6"/>
+<polyline class="w dash" points="2630,252 2638,256.0 2622,264.0 2638,272.0 2622,280.0 2638,288.0 2622,296.0 2630,300"/>
+<line class="w dash" x1="2616" y1="296" x2="2646" y2="260" marker-end="url(#arr)"/>
+</g>
+<text class="lbl zh" x="2652" y="282" text-anchor="start">R_B 调频率</text>
+<text class="lbl en" x="2652" y="282" text-anchor="start">R_B: freq.</text>
+<text class="small zh" x="2652" y="300" text-anchor="start">（位置推断）</text>
+<text class="small en" x="2652" y="300" text-anchor="start">(inferred)</text>
+<polyline class="w" points="2630,300 2630,310"/>
+<polyline class="w" points="2582,320 2582,310 2630,310"/>
+<circle class="dot" cx="2630" cy="310" r="3.6"/>
+<polyline class="w" points="2630,310 2670,310 2670,520 1990,520 1990,360 1998,360"/>
+<g class="part" data-id="m5_c" tabindex="0" role="button" aria-label="模块 5 耦合电容 C1–C3（极性电容） / Module 5 · coupling capacitors C1–C3 (polarized)">
+<rect class="hit" x="1992" y="340" width="44" height="40" rx="6"/>
+<polyline class="w" points="1998,360 2010.0,360"/>
+<line class="w thick" x1="2010.0" y1="349" x2="2010.0" y2="371"/>
+<path class="w thick nofill" d="M2021.0,349 Q2015.0,360 2021.0,371"/>
+<polyline class="w" points="2018.0,360 2030,360"/>
+<text class="plus" x="1999.0" y="348" text-anchor="start">+</text>
+</g>
+<text class="val" x="2002" y="393" text-anchor="start">C1</text>
+<polyline class="w" points="2030,360 2060,360"/>
+<polyline class="w" points="2122,450 2582,450"/>
+<circle class="dot" cx="2352" cy="450" r="3.6"/>
+<circle class="dot" cx="2237" cy="450" r="3.6"/>
+<polyline class="w" points="2237,450 2237,458"/>
+<line class="w" x1="2223" y1="458" x2="2251" y2="458"/>
+<line class="w" x1="2228" y1="463" x2="2246" y2="463"/>
+<line class="w" x1="2233" y1="468" x2="2241" y2="468"/>
+<text class="lbl zh" x="1965" y="185" text-anchor="start">R_A 调亮度</text>
+<text class="lbl en" x="1965" y="185" text-anchor="start">R_A: brightness</text>
+<text class="small zh" x="2380" y="492" text-anchor="start">Q1–Q3 都是 MJE340</text>
+<text class="small en" x="2380" y="492" text-anchor="start">Q1–Q3 are MJE340</text>
+<text class="small zh" x="2380" y="510" text-anchor="start">S1–S3 画成闭合（三色都打开）</text>
+<text class="small en" x="2380" y="510" text-anchor="start">S1–S3 drawn closed (all colors on)</text>
+<text class="small zh" x="40" y="790" text-anchor="start">合成总图：所有模块接同一条电源线（原图模块 1、2 画 3 V 电池，模块 3–5 写 +3.3 V，模块 6 写 V；这里合成一条 +3.3 V，推断都由 ADS 供电）；所有接地符号是同一个地。</text>
+<text class="small en" x="40" y="790" text-anchor="start">Combined view: every module hangs from one supply rail (the slides draw modules 1–2 with a 3 V battery, modules 3–5 at +3.3 V and module 6 at “V”; one +3.3 V rail here, assumed to come from the ADS). Every ground symbol is the same ground.</text>
+<text class="small zh" x="40" y="812" text-anchor="start">node A、node B 直接连线；模块 5 经 R_A 接在同一条电源线上；模块 6 按原图的两端画法（3 针接法见图一）；* = 原图标注 LED Delay → To detect motion（没画接什么）。实线 / 虚线的含义同图一。</text>
+<text class="small en" x="40" y="812" text-anchor="start">Node A and node B are wired directly; module 5 hangs from the same rail through R_A; module 6 follows the slide&#x27;s two-terminal drawing (3-pin wiring: Figure 1); * = slide note “LED Delay → To detect motion” (connection not shown). Solid and dashed lines mean the same as in Figure 1.</text>
+<polyline class="flow" data-flow="m1_r5k_q1" points="60,102 60,110 267,110 267,340 267,340 267,360 249,373 249,387 267,400 267,420"/>
+<polyline class="flow" data-flow="m1_r5k_q2" points="60,102 60,110 267,110 267,320 370,320 370,320 392,320 412,340 412,360"/>
+<polyline class="flow" data-flow="m1_led" points="60,102 60,110 490,110 490,225 412,225 412,280 412,280 412,300 394,313 394,327 412,340 412,360"/>
+<polyline class="flow" data-flow="m1_led" points="60,102 60,110 560,110 560,225 412,225 412,280 412,280 412,300 394,313 394,327 412,340 412,360"/>
+<polyline class="flow weak" data-flow="m1_pt" points="60,102 60,110 147,110 147,230 147,250 129,263 129,277 147,290 147,310 147,380 190,380 225,380 247,380 267,400 267,420"/>
+<polyline class="flow weak" data-flow="m2_pt" points="60,102 60,110 1327,110 1327,230 1327,250 1309,263 1309,277 1327,290 1327,310 1327,380 1405,380 1427,380 1447,400 1447,420"/>
+<polyline class="flow" data-flow="m2_r5k" points="60,102 60,110 1447,110 1447,340 1447,340 1447,360 1429,373 1429,387 1447,400 1447,420"/>
+<polyline class="flow" data-flow="m2_led" points="60,102 60,110 1670,110 1670,225 1592,225 1592,280 1592,280 1592,300 1574,313 1574,327 1592,340 1592,360"/>
+<polyline class="flow" data-flow="m2_led" points="60,102 60,110 1740,110 1740,225 1592,225 1592,280 1592,280 1592,300 1574,313 1574,327 1592,340 1592,360"/>
+<polyline class="flow weak" data-flow="m2_pnpb" points="1592,280 1592,300 1572,320 1550,320 1447,320 1447,340 1447,360 1429,373 1429,387 1447,400 1447,420"/>
+<polyline class="flow" data-flow="m3_led" points="60,102 60,110 752,110 752,230 752,230 752,250 734,263 734,277 752,290 752,310"/>
+<polyline class="flow weak" data-flow="m3_base" points="60,102 60,110 490,110 490,225 412,225 412,270 412,270 710,270 732,270 752,290 752,310"/>
+<polyline class="flow weak" data-flow="m3_base" points="60,102 60,110 560,110 560,225 412,225 412,270 412,270 710,270 732,270 752,290 752,310"/>
+<polyline class="flow" data-flow="m4_led" points="60,102 60,110 1137,110 1137,430 1137,430 1137,450 1119,463 1119,477 1137,490 1137,510"/>
+<polyline class="flow weak" data-flow="m4_dis" points="975,492 975,470 1095,470 1117,470 1137,490 1137,510"/>
+<polyline class="flow weak" data-flow="m4_charge" points="60,102 60,110 147,110 147,230 147,250 129,263 129,277 147,290 147,310 147,380 190,380 190,700 900,700 900,470 1095,470 1117,470 1137,490 1137,510"/>
+<polyline class="flow" data-flow="m6" points="60,102 60,110 1840,110 1840,138"/>
+<polyline class="flow" data-flow="m6" points="1840,182 1840,262"/>
+<polyline class="flow" data-flow="m5_led1" points="60,102 60,110 1960,110 1960,150 2040,150 2170,150 2170,310 2122,310 2122,320 2122,340 2104,353 2104,367 2122,380 2122,400 2122,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_base1" points="60,102 60,110 1960,110 1960,150 2040,150 2060,150 2060,360 2080,360 2102,360 2122,380 2122,400 2122,450 2237,450"/>
+<polyline class="flow" data-flow="m5_led2" points="60,102 60,110 1960,110 1960,150 2040,150 2400,150 2400,310 2352,310 2352,320 2352,340 2334,353 2334,367 2352,380 2352,400 2352,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_base2" points="60,102 60,110 1960,110 1960,150 2040,150 2290,150 2290,360 2310,360 2332,360 2352,380 2352,400 2352,450 2237,450"/>
+<polyline class="flow" data-flow="m5_led3" points="60,102 60,110 1960,110 1960,150 2040,150 2630,150 2630,310 2582,310 2582,320 2582,340 2564,353 2564,367 2582,380 2582,400 2582,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_base3" points="60,102 60,110 1960,110 1960,150 2040,150 2520,150 2520,360 2540,360 2562,360 2582,380 2582,400 2582,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_rc1" points="60,102 60,110 1960,110 1960,150 2040,150 2060,150 2060,360 2030,360 1990,360 1990,520 2670,520 2670,310 2582,310 2582,320 2582,340 2564,353 2564,367 2582,380 2582,400 2582,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_rc2" points="60,102 60,110 1960,110 1960,150 2040,150 2290,150 2290,360 2250,360 2210,360 2210,310 2122,310 2122,320 2122,340 2104,353 2104,367 2122,380 2122,400 2122,450 2237,450"/>
+<polyline class="flow weak" data-flow="m5_rc3" points="60,102 60,110 1960,110 1960,150 2040,150 2520,150 2520,360 2480,360 2440,360 2440,310 2352,310 2352,320 2352,340 2334,353 2334,367 2352,380 2352,400 2352,450 2237,450"/>
+</svg></div>
+<p class="hint"><span class="zh">这张图很宽，可以左右滑动。</span><span class="en">This drawing is wide; scroll sideways.</span></p>
+</div>
+<section class="tbl">
+<h2><span class="zh">三、全部元件一览</span><span class="en">3. Parts list</span></h2>
+<div class="tablewrap"><table>
+<tr><th><span class="zh">元件</span><span class="en">Part</span></th><th><span class="zh">长什么样</span><span class="en">What it looks like</span></th><th><span class="zh">在这个电路里干什么</span><span class="en">What it does here</span></th><th><span class="zh">注意 / 推断</span><span class="en">Notes / inferences</span></th></tr>
+<tr><td><span class="zh">模块 1 光敏三极管 PT1 · LTR-3208E</span><span class="en">Module 1 phototransistor PT1 · LTR-3208E</span></td><td><span class="zh">外形像一颗 LED，但是深色塑料壳；只有 2 条腿（C、E），没有基极腿——光就是它的“基极电流”。</span><span class="en">Looks like an LED but with a dark plastic body; only 2 legs (C and E), no base leg: light acts as its base current.</span></td><td><span class="zh">把光变成电流：光照越强，C→E 的电流越大。它的 E 直接接第 1 颗管子的基极（node B），所以光电流就是第 1 颗的基极电流。PT1 加第 1 颗相当于一个“光控达林顿”，增益是两颗管子的 β 相乘，所以很灵敏。</span><span class="en">Turns light into current: the more light, the more current flows C→E. Its emitter feeds the base of the 1st transistor directly (node B), so the photocurrent is that transistor&#x27;s base current. PT1 plus the 1st transistor act like a light-controlled Darlington pair: the gains multiply, so it is very sensitive.</span></td><td><span class="zh">LTR-3208E 是为红外设计的（940 nm 标定，深色壳挡掉可见光），对普通室内 LED 灯光不太敏感。展示第 4 页把 Sensitivity 列为难点之一，两者有没有关系是推断；第 14 页又说光敏管电路做起来很直接。</span><span class="en">The LTR-3208E is an infrared part (rated at 940 nm; the dark body blocks visible light), so it responds weakly to ordinary indoor LED lighting. Slide 4 lists sensitivity as a challenge; any link between the two is an inference. Slide 14 calls the phototransistor circuit straightforward.</span></td></tr>
+<tr><td><span class="zh">模块 1 上拉电阻 5 kΩ</span><span class="en">Module 1 · 5 kΩ pull-up</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">第 1 颗截止时，电流经它流进第 2 颗的基极，约 (3 − 0.7) / 5 kΩ ≈ 0.46 mA，让第 2 颗饱和；第 1 颗导通时，这个电流被第 1 颗直接导到地，第 2 颗就关了。</span><span class="en">When the 1st transistor is off, current flows through this resistor into the 2nd transistor&#x27;s base: about (3 − 0.7) V / 5 kΩ ≈ 0.46 mA, enough to saturate it. When the 1st transistor is on, it shunts this current to ground and the 2nd transistor turns off.</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 1 第 1 颗 · MJE340（NPN）</span><span class="en">Module 1 · 1st transistor · MJE340 (NPN)</span></td><td><span class="zh">黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。</span><span class="en">Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake.</span></td><td><span class="zh">反相器。天亮：光电流流进基极 → 饱和 → 集电极被拉到约 0.1 V → 第 2 颗拿不到基极电流。天暗：没有光电流 → 截止 → 5 kΩ 的电流流进第 2 颗的基极。</span><span class="en">Inverter. Bright: photocurrent flows into its base → it saturates → its collector drops to about 0.1 V → the 2nd transistor gets no base current. Dark: no photocurrent → it turns off → the 5 kΩ current flows into the 2nd transistor&#x27;s base.</span></td><td><span class="zh">原图手写“fkc29 mje340”；fkc29 很可能是管壳上的其他印字（批号之类），型号按 MJE340 处理。第 9 页那句 “low light increases the base current” 指的是第 2 颗：天暗 → 第 1 颗截止 → 5 kΩ 的电流流进第 2 颗的基极。</span><span class="en">The slide is hand-labelled “fkc29 mje340”; “fkc29” is probably another marking on the case (a lot code or similar), so the part is treated as an MJE340. Slide 9&#x27;s “low light increases the base current” refers to the 2nd transistor: darkness turns the 1st off, so the 5 kΩ current flows into the 2nd one&#x27;s base.</span></td></tr>
+<tr><td><span class="zh">模块 1 第 2 颗 · MJE340（NPN）</span><span class="en">Module 1 · 2nd transistor · MJE340 (NPN)</span></td><td><span class="zh">黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。</span><span class="en">Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake.</span></td><td><span class="zh">白灯的低边开关（low-side switch）：白灯接在电源和它的集电极（node A）之间，它导通就把 node A 拉到地，白灯有电流。天暗时导通 → 白灯亮；天亮时截止 → 白灯灭。</span><span class="en">Low-side switch for the white LEDs: the LEDs sit between the supply and its collector (node A). When it conducts, node A is pulled to ground and the LEDs light. Dark → on → LEDs on; bright → off → LEDs off.</span></td><td><span class="zh">判断它是否真的饱和：I_B × β 要明显大于 I_C。按 3 V 电源、白灯 V_f ≈ 2.8 V、V_CE(sat) ≈ 0.1 V 算，每颗白灯最多约 (3 − 2.8 − 0.1) / 50 ≈ 2 mA，两颗合计几 mA；5 kΩ 给约 0.46 mA，β 只要 &gt; 10 左右就够。</span><span class="en">To check saturation, I_B × β must be well above I_C. With a 3 V supply, white-LED V_f ≈ 2.8 V and V_CE(sat) ≈ 0.1 V, each LED gets at most about (3 − 2.8 − 0.1) / 50 ≈ 2 mA, a few mA for both; 0.46 mA of base current needs a β of only about 10.</span></td></tr>
+<tr><td><span class="zh">模块 1 限流电阻 50 Ω ×2</span><span class="en">Module 1 · 50 Ω resistors ×2</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">每颗白灯各串一颗，限制电流：I = (V电源 − V_f − V_CE(sat)) / R。</span><span class="en">One in series with each white LED to set its current: I = (V_supply − V_f − V_CE(sat)) / R.</span></td><td><span class="zh">白灯 V_f ≈ 2.8–3 V，而电源只有 3 V，余量很小，所以电流对电阻和 V_f 都非常敏感——这很可能就是展示第 14 页写“试电阻来调亮度”是难点的原因（推断）。</span><span class="en">A white LED drops about 2.8–3 V and the supply is only 3 V, so there is very little headroom and the current is very sensitive to R and V_f. That is probably why slide 14 lists “trying out resistors to control brightness” as tricky (inference).</span></td></tr>
+<tr><td><span class="zh">模块 1 白灯 ×2</span><span class="en">Module 1 · white LEDs ×2</span></td><td><span class="zh">5 mm 圆头，2 条腿：长腿是 +（阳极），短腿或壳边平的那一侧是 −（阴极）。白光 LED 正向压降约 3 V。</span><span class="en">5 mm round LED with 2 legs: the long leg is + (anode), the short leg or the flat side of the rim is − (cathode). A white LED drops about 3 V.</span></td><td><span class="zh">光控的输出。阳极各经 50 Ω 接电源，阴极连在一起，经亮度电位器（推断位置）接到第 2 颗的集电极（node A）；第 2 颗导通（天暗）时亮。</span><span class="en">Output of the light sensor. Anodes go to the supply through 50 Ω each; the cathodes are tied together and go through the brightness pot (position inferred) to the 2nd transistor&#x27;s collector (node A). They light when the 2nd transistor is on (dark).</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 1 亮度电位器</span><span class="en">Module 1 · brightness pot</span></td><td><span class="zh">蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。</span><span class="en">Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo).</span></td><td><span class="zh">原图在白灯阴极和 node A 之间的那段线上画了一个记号，引到一个框：“potentiometer to control brightness”。</span><span class="en">The slide marks the wire between the white-LED cathodes and node A and points to a box: “potentiometer to control brightness”.</span></td><td><span class="zh">原图没画它两端具体怎么接，所以用虚线，按记号的位置画成串在白灯电流的通路里：阻值调大 → 电流变小 → 白灯变暗。如果真是这样串联，它也会改变模块 3 从 node A 看到的电压（推断）。原图没有定下来。</span><span class="en">The slide doesn&#x27;t show how its terminals connect, so it is dashed and drawn in series in the LED current path, where the mark is: more resistance → less current → dimmer. If it really is in series there, it also changes the node-A voltage that module 3 sees (inference). The slides don&#x27;t settle this.</span></td></tr>
+<tr><td><span class="zh">模块 2 光敏三极管 PT2 · LTR-3208E</span><span class="en">Module 2 phototransistor PT2 · LTR-3208E</span></td><td><span class="zh">外形像一颗 LED，但是深色塑料壳；只有 2 条腿（C、E），没有基极腿——光就是它的“基极电流”。</span><span class="en">Looks like an LED but with a dark plastic body; only 2 legs (C and E), no base leg: light acts as its base current.</span></td><td><span class="zh">和模块 1 的 PT1 一样：光 → 电流，E 直接接第 1 颗管子（2N2219A）的基极。模块 2 有自己的一颗光敏管（框图第 6 页：两个模块各有一个 PT）。</span><span class="en">Same as PT1: light → current; its emitter feeds the base of the 1st transistor (2N2219A). Module 2 has its own phototransistor (block diagram, slide 6: each module has a PT).</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 2 上拉电阻 5 kΩ</span><span class="en">Module 2 · 5 kΩ pull-up</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">第 1 颗（2N2219A）截止时，它把 PNP 的基极拉到电源电压。PNP 要导通，发射极得比基极高约 0.6 V，但发射极是经红灯和 50 Ω 从同一个电源供电的，到不了这么高，所以 E-B 结反偏，PNP 截止。</span><span class="en">When the 1st transistor (2N2219A) is off, this pulls the PNP&#x27;s base up to the supply. To conduct, the PNP&#x27;s emitter would have to sit about 0.6 V above its base, but the emitter is fed from the same supply through a red LED and 50 Ω and can&#x27;t get that high, so the E-B junction is reverse-biased and the PNP is off.</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 2 第 1 颗 · 2N2219A（NPN）</span><span class="en">Module 2 · 1st transistor · 2N2219A (NPN)</span></td><td><span class="zh">银色小金属罐（TO-39），底边有一个小凸舌，凸舌旁边那条腿是发射极 E。2N2219A 和 2N2905A 长得一模一样，只能看印字或用万用表二极管档分。</span><span class="en">Small silver metal can (TO-39) with a little tab on the rim; the leg next to the tab is the emitter E. The 2N2219A and 2N2905A look identical: read the marking or check with a multimeter&#x27;s diode mode.</span></td><td><span class="zh">反相器，和模块 1 的第 1 颗一样：天亮 → 导通 → 集电极约 0.1 V；天暗 → 截止 → 集电极被 5 kΩ 拉到电源电压。</span><span class="en">Inverter, like module 1&#x27;s 1st transistor: bright → on → collector ≈ 0.1 V; dark → off → the 5 kΩ pulls the collector up to the supply.</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 2 第 2 颗 · 2N2905A（PNP）</span><span class="en">Module 2 · 2nd transistor · 2N2905A (PNP)</span></td><td><span class="zh">银色小金属罐（TO-39），底边有一个小凸舌，凸舌旁边那条腿是发射极 E。2N2219A 和 2N2905A 长得一模一样，只能看印字或用万用表二极管档分。</span><span class="en">Small silver metal can (TO-39) with a little tab on the rim; the leg next to the tab is the emitter E. The 2N2219A and 2N2905A look identical: read the marking or check with a multimeter&#x27;s diode mode.</span></td><td><span class="zh">这是模式 2 的关键：PNP 是基极“低”才导通（和 NPN 相反）。天亮：第 1 颗导通把它的基极拉低 → 导通 → 红灯亮。天暗：5 kΩ 把基极拉高 → 截止 → 红灯灭。前级一样，第二颗换成 PNP，模式就反过来。</span><span class="en">The key to Mode 2: a PNP turns on when its base is pulled low (the opposite of an NPN). Bright: the 1st transistor pulls its base low → it conducts → red LEDs on. Dark: the 5 kΩ pulls the base high → off → red LEDs off. Same front end, but a PNP as the second stage reverses the mode.</span></td><td><span class="zh">按原图，它的发射极 E 接红灯阴极、集电极 C 接地，是“发射极跟随”的接法：导通时 E 大约比 B 高 0.7 V，所以红灯两端能分到的电压比模块 1 少一些。</span><span class="en">As drawn, its emitter goes to the red LEDs&#x27; cathodes and its collector to ground, an emitter follower: when on, E sits about 0.7 V above B, so the red LEDs get a little less voltage than in module 1.</span></td></tr>
+<tr><td><span class="zh">模块 2 限流电阻 50 Ω ×2</span><span class="en">Module 2 · 50 Ω resistors ×2</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">每颗红灯各串一颗，限流。</span><span class="en">One in series with each red LED to limit current.</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 2 红灯 ×2（“BIG RED”）</span><span class="en">Module 2 · red LEDs ×2 (“BIG RED”)</span></td><td><span class="zh">5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。</span><span class="en">5 mm round red LED; long leg +, short leg −. Drops about 2 V.</span></td><td><span class="zh">模式 2 的输出：天亮时亮。框图第 6 页写的 “BIG RED”。</span><span class="en">Mode 2 output: on when it&#x27;s bright. Labelled “BIG RED” in the slide-6 block diagram.</span></td><td>—</td></tr>
+<tr><td><span class="zh">原图上的标注 “LED Delay → To detect motion”</span><span class="en">Slide note “LED Delay → To detect motion”</span></td><td><span class="zh">（这是原图上的一个手写框，不是元件。）</span><span class="en">(A handwritten note on the slide, not a component.)</span></td><td><span class="zh">原图在红灯阴极和 PNP 发射极之间那段线上（图上 * 处）画了一个箭头，写 “LED Delay”，旁边红字 “To detect motion”。</span><span class="en">The slide draws an arrow at the wire between the red LEDs&#x27; cathodes and the PNP&#x27;s emitter (marked * here), labelled “LED Delay”, with “To detect motion” in red.</span></td><td><span class="zh">原图没有画它具体接什么，可能是当时计划把延时或运动检测接到这里（推断）。</span><span class="en">The slide doesn&#x27;t show what it connects to; perhaps a plan to add the delay or motion detection here (inference).</span></td></tr>
+<tr><td><span class="zh">PIR 人体红外感应模块</span><span class="en">PIR motion-sensor module</span></td><td><span class="zh">一块小电路板，上面一个白色半球（菲涅尔透镜），里面是热释电传感器；一般有 3 根针：VCC、OUT、GND。</span><span class="en">A small circuit board with a white dome (a Fresnel lens) over a pyroelectric sensor; usually 3 pins: VCC, OUT, GND.</span></td><td><span class="zh">感应人体（热源）移动：有人动时输出变高，约 3.3 V（展示第 10 页）。它是现成模块，只需要理解它并接进电路（第 14 页）。</span><span class="en">Detects a moving warm body: when someone moves, its output goes high, about 3.3 V (slide 10). It is a ready-made module, so the job was to understand it and wire it in (slide 14).</span></td><td><span class="zh">原图把它画成两端元件：V →（+）PIR（−）→ 白灯 → 地（实线）。实物模块一般有 3 根针，常见的比如 HC-SR501，但原图没写型号；按 3 根针画的接法是推断（虚线）。上电后一般要等几十秒才稳定。第 10 页那张 Arduino 图只是接线示意，原理图里没有 Arduino。</span><span class="en">The slide draws it as a two-terminal part: V → (+)PIR(−) → white LED → ground (solid). Real modules usually have 3 pins (a common one is the HC-SR501, but the slides don&#x27;t name the model), so the 3-pin wiring is inferred (dashed). These modules usually need tens of seconds to settle after power-up. The Arduino picture on slide 10 is only a wiring illustration; there is no Arduino in the schematic.</span></td></tr>
+<tr><td><span class="zh">模块 6 白灯</span><span class="en">Module 6 · white LED</span></td><td><span class="zh">5 mm 圆头，2 条腿：长腿是 +（阳极），短腿或壳边平的那一侧是 −（阴极）。白光 LED 正向压降约 3 V。</span><span class="en">5 mm round LED with 2 legs: the long leg is + (anode), the short leg or the flat side of the rim is − (cathode). A white LED drops about 3 V.</span></td><td><span class="zh">PIR 的输出直接点亮它：有人动 → 输出 3.3 V → 白灯亮。</span><span class="en">Driven directly by the PIR output: motion → 3.3 V → LED on.</span></td><td>—</td></tr>
+<tr><td><span class="zh">“或”逻辑（OR）</span><span class="en">OR logic</span></td><td><span class="zh">（这是说明框，不是元件。）</span><span class="en">(An explanation box, not a component.)</span></td><td><span class="zh">第 11 页 Dual Sensor Activation：光敏管（光控）或 PIR（运动）任何一个都能触发白灯。</span><span class="en">Slide 11, Dual Sensor Activation: either the phototransistor (light) or the PIR (motion) can trigger the white LED.</span></td><td><span class="zh">框图第 6 页把 PIR 连到模块 1 的 “White LED” 框，第 8 页说白灯直接响应传感器触发；模块 6 的原理图则是 PIR 单独驱动一颗白灯。所以是同一颗灯、还是两颗各走各的电流通路，原图没定。</span><span class="en">The slide-6 block diagram connects the PIR to module 1&#x27;s “White LED” box and slide 8 says the white LED responds directly to the sensor triggers, while module 6&#x27;s schematic shows the PIR driving its own white LED. Whether it is one lamp or two separate current paths isn&#x27;t settled by the slides.</span></td></tr>
+<tr><td><span class="zh">模块 4 输入电阻 R</span><span class="en">Module 4 · input resistor R</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">从 node B 给电容充电、也给后面的三极管供电，同时限制从 node B 抽走的电流（不能把模块 1 第 1 颗的基极电流抢光）。</span><span class="en">Charges the capacitors from node B and feeds the transistor, while limiting the current it draws from node B (so it doesn&#x27;t steal all of module 1&#x27;s 1st-transistor base current).</span></td><td><span class="zh">原图没写阻值。</span><span class="en">No value on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 4 极性电容 ×2（并联）</span><span class="en">Module 4 · polarized capacitors ×2 (parallel)</span></td><td><span class="zh">黑色或蓝色小圆柱，侧面一条浅色带印着“−”；长脚是 +。有极性，接反会漏电甚至鼓包。</span><span class="en">Black or blue cylinder with a light stripe marked “−” down one side; the longer leg is +. Polarized: reversed, it leaks and can bulge.</span></td><td><span class="zh">储能、计时。天亮时被充上电；光没了以后，它们经两颗 R 往三极管基极放电，红灯就慢慢变暗。两颗并联 = 容量相加，延时更长。原图：these 2 capacitors and 2 resistors decide LED fading duration。+ 极朝上（接充电的那一侧）。</span><span class="en">Energy storage and timing. They charge while it&#x27;s bright; when the light goes away they discharge through the two resistors into the transistor&#x27;s base, so the red LED fades. In parallel the capacitances add, so the delay is longer. Slide: “these 2 capacitors and 2 resistors decide LED fading duration”. + faces up (the charging side).</span></td><td><span class="zh">推断：光没了以后，电容除了经 R R 放电，也可能经输入 R 倒流回模块 1 第 1 颗的基极，让白灯晚一点才亮；天由暗变亮时，电容也要先经 R 充电，红灯不会瞬间全亮。原图没写阻值和容量，没法定量。</span><span class="en">Inference: when the light goes away, the capacitors may also discharge back through the input R into module 1&#x27;s 1st-transistor base, so the white LEDs could come on a little late; going from dark to bright, they must charge through R first, so the red LED doesn&#x27;t come on instantly. No values on the slides, so none of this can be quantified.</span></td></tr>
+<tr><td><span class="zh">模块 4 放电电阻 R + R</span><span class="en">Module 4 · discharge resistors R + R</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">电容经这两颗电阻往三极管基极放电。电阻越大，放电越慢，红灯渐灭越久；也限制基极电流。</span><span class="en">The capacitors discharge through these into the transistor&#x27;s base. Larger R → slower discharge → longer fade; they also limit the base current.</span></td><td><span class="zh">原图没写阻值。</span><span class="en">No value on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 4 三极管 Q（NPN）</span><span class="en">Module 4 · transistor Q (NPN)</span></td><td><span class="zh">原图没写型号。如果和别的模块一样用 MJE340，就是黑色扁平方块、E-C-B。</span><span class="en">Type not given on the slide. If it&#x27;s an MJE340 like the others: flat black package, E-C-B.</span></td><td><span class="zh">下面那颗红灯的开关：基极有电流（电容还有电）就导通，红灯亮；电容放完就截止。</span><span class="en">Switch for the lower red LED: on while its base gets current (the capacitors still hold charge), so the LED is lit; off once they&#x27;re drained.</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 4 下面那颗红灯</span><span class="en">Module 4 · lower red LED</span></td><td><span class="zh">5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。</span><span class="en">5 mm round red LED; long leg +, short leg −. Drops about 2 V.</span></td><td><span class="zh">天亮时亮；天变暗后不是马上灭，而是随着电容放电慢慢变暗（框图第 6 页：bottom s. Red LED）。</span><span class="en">On when it&#x27;s bright; when it gets dark it doesn&#x27;t go out at once but fades as the capacitors discharge (block diagram, slide 6: bottom s. Red LED).</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 4 红灯限流电阻 R</span><span class="en">Module 4 · LED resistor R</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">给红灯限流。</span><span class="en">Limits the red LED&#x27;s current.</span></td><td><span class="zh">原图没写阻值。</span><span class="en">No value on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 3 基极电阻 R</span><span class="en">Module 3 · base resistor R</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">把 node A 的电压变成这颗三极管的基极电流，并限制它。</span><span class="en">Turns the node-A voltage into base current for the transistor and limits it.</span></td><td><span class="zh">原图没写阻值。</span><span class="en">No value on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 3 三极管 Q（NPN）</span><span class="en">Module 3 · transistor Q (NPN)</span></td><td><span class="zh">原图没写型号。</span><span class="en">Type not given on the slide.</span></td><td><span class="zh">反相：node A 低（白灯亮的时候）→ 截止 → 红灯灭；白灯灭的时候，node A 升到约一个 V_BE（≈ 0.6–0.8 V）→ 导通 → 红灯亮。所以这颗红灯总是和白灯反着亮，是一个状态指示灯，直接用模块 1 已经判断好的信号。</span><span class="en">Inverter: node A low (white LEDs on) → off → red LED off; white LEDs off → node A rises to about one V_BE (≈ 0.6–0.8 V) → on → red LED on. So this red LED always does the opposite of the white LEDs: a status indicator that reuses module 1&#x27;s decision instead of another sensor.</span></td><td><span class="zh">推断：天亮时模块 1 第 2 颗截止，node A 只能经白灯那一路被拉上去，所以这颗管子的基极电流要先流过白灯（很小，图上是稀疏的蓝点），白灯此时是“几乎不亮”而不是完全不亮；驱动余量和模块 4 一样小。原图没写电阻值和型号。</span><span class="en">Inference: in bright light module 1&#x27;s 2nd transistor is off, so node A can only be pulled up through the white LEDs, and this transistor&#x27;s base current has to flow through them (it&#x27;s small: the sparse blue dots). The white LEDs are “almost off”, not fully off, and the drive margin is as thin as module 4&#x27;s. No resistor values or part number on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 3 红灯限流电阻 R</span><span class="en">Module 3 · LED resistor R</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">给红灯限流。</span><span class="en">Limits the red LED&#x27;s current.</span></td><td><span class="zh">原图没写阻值。</span><span class="en">No value on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 3 上面那颗红灯</span><span class="en">Module 3 · upper red LED</span></td><td><span class="zh">5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。</span><span class="en">5 mm round red LED; long leg +, short leg −. Drops about 2 V.</span></td><td><span class="zh">和白灯反着亮：天亮时亮、天暗时灭（框图第 6 页：upper s. Red LED）。</span><span class="en">Does the opposite of the white LEDs: on when bright, off when dark (block diagram, slide 6: upper s. Red LED).</span></td><td>—</td></tr>
+<tr><td><span class="zh">模块 5 R_A 电位器：调亮度（amplitude）</span><span class="en">Module 5 · R_A pot: brightness (amplitude)</span></td><td><span class="zh">蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。</span><span class="en">Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo).</span></td><td><span class="zh">串在 +3.3 V 和整个 RGB 电路之间。拧大 → 总电流变小 → 三色一起变暗（原图：R_A control amplitude）。</span><span class="en">In series between +3.3 V and the whole RGB circuit. More resistance → less total current → all three colors dim (slide: “R_A control amplitude”).</span></td><td><span class="zh">因为 R1–R3 也挂在这条线上，R_A 也会稍微改变节奏：亮度和频率不是完全独立的——这正是展示第 14 页说难懂的地方（推断）。</span><span class="en">R1–R3 hang from the same rail, so R_A also shifts the timing a little: brightness and frequency aren&#x27;t fully independent, which is exactly what slide 14 calls hard to understand (inference).</span></td></tr>
+<tr><td><span class="zh">模块 5 偏置电阻 20 kΩ ×3（R1–R3）</span><span class="en">Module 5 · 20 kΩ bias resistors ×3 (R1–R3)</span></td><td><span class="zh">米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。</span><span class="en">Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity.</span></td><td><span class="zh">每一级的基极电阻。某一级被前一级“踢”到 0.6 V 以下截止后，就靠它把基极慢慢充回约 0.6 V，管子重新导通。所以它和电容一起决定每一步多长：R × C 的量级。</span><span class="en">Each stage&#x27;s base resistor. After the previous stage kicks a base below 0.6 V and turns it off, this resistor slowly charges the base back to about 0.6 V and the transistor turns on again. With the capacitor it sets how long each step lasts: on the order of R × C.</span></td><td><span class="zh">教科书的 0.7 × R × C（= RC·ln2）假设集电极摆幅接近整个电源电压；这里集电极的负载只是一颗 LED、电源 3.3 V，摆幅小得多，每一步大约只有 0.2–0.5 × RC，而且三色 LED 的压降不同，三步本来就不完全一样长（推断）。原图没写电容值。</span><span class="en">The textbook 0.7 × R × C (= RC·ln2) assumes the collector swings almost the full supply. Here each collector load is just an LED on 3.3 V, so the swing is much smaller and each step is only about 0.2–0.5 × RC; the three LED colors drop different voltages, so the three steps aren&#x27;t equal anyway (inference). Capacitor values aren&#x27;t on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 5 耦合电容 C1–C3（极性电容）</span><span class="en">Module 5 · coupling capacitors C1–C3 (polarized)</span></td><td><span class="zh">黑色或蓝色小圆柱，侧面一条浅色带印着“−”；长脚是 +。有极性，接反会漏电甚至鼓包。</span><span class="en">Black or blue cylinder with a light stripe marked “−” down one side; the longer leg is +. Polarized: reversed, it leaks and can bulge.</span></td><td><span class="zh">把前一级集电极的“突然下降”传到下一级基极，把它踢到 0.6 V 以下（可能略为负）、让它截止。三颗电容把三级连成一个环，这就是振荡的来源。+ 极朝前一级集电极。</span><span class="en">Pass the sudden drop at one stage&#x27;s collector to the next stage&#x27;s base, kicking it below 0.6 V (possibly slightly negative) so it turns off. The three capacitors close the three stages into a ring, which is what makes it oscillate. + faces the previous collector.</span></td><td><span class="zh">原图第三颗电容也写成 “C1”（笔误），这里改叫 C3。原图没写容量。</span><span class="en">The slide labels the third capacitor “C1” as well (a typo); it is C3 here. No values on the slide.</span></td></tr>
+<tr><td><span class="zh">模块 5 三极管 Q1–Q3（MJE340）</span><span class="en">Module 5 · transistors Q1–Q3 (MJE340)</span></td><td><span class="zh">黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。</span><span class="en">Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake.</span></td><td><span class="zh">每一颗是一个开关，同时也是环里的一个反相器。导通时它那一色 LED 亮；被前一级踢到截止时那一色暗。</span><span class="en">Each is a switch and one inverter in the ring. When on, its color is lit; when the previous stage kicks it off, that color goes dark.</span></td><td><span class="zh">原图右边手写：transistors are fkc29 mje340（和模块 1 一样）。这里的 Q1–Q3 只指模块 5 的三颗。</span><span class="en">Handwritten on the slide: “transistors are fkc29 mje340” (same as module 1). Q1–Q3 refer only to module 5&#x27;s three transistors.</span></td></tr>
+<tr><td><span class="zh">模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红）</span><span class="en">Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)</span></td><td><span class="zh">一颗雾面白色圆头，4 条腿，里面封着 R、G、B 三颗芯片（原图：LED1,2,3 are one component in physical circuit）。</span><span class="en">One diffused white dome with 4 legs, holding red, green and blue chips (slide: “LED1,2,3 are one component in physical circuit”).</span></td><td><span class="zh">三颗芯片各由一级三极管控制，轮流亮灭就变色；两色同时亮会混出新颜色：红+蓝 = 紫，红+绿 = 黄，三色 = 白（第 11 页）。</span><span class="en">Each chip is driven by one stage, so switching them changes the color; two chips on together mix: red + blue = purple, red + green = yellow, all three = white (slide 11).</span></td><td><span class="zh">共阳（common anode）是推断：原图三颗 LED 的阳极都接在顶上那条线上，最长那条腿应是公共 +。理想的三级环形振荡任何时刻是两色亮、一色暗，三色同时亮（白）需要环停下来；第 11 页写 White (All three ON)，第 12 页的表又不一样，原图没有定下来。页面上的动画演示的是理想的环形振荡（推断）。</span><span class="en">Common anode is an inference: all three anodes go to the top rail, so the longest leg should be the shared +. An ideal three-stage ring always has two colors on and one off; all three on (white) needs the ring to stop. Slide 11 says “White (All three ON)” and the slide-12 table differs again; the slides don&#x27;t settle this. The page animation shows the ideal ring (inference).</span></td></tr>
+<tr><td><span class="zh">模块 5 开关 switch3（红色那一路）</span><span class="en">Module 5 · switch3 (red channel)</span></td><td><span class="zh">拨码开关（DIP）：黑色小长方块，上面一排小拨杆。</span><span class="en">DIP switch: a small black block with a row of tiny levers.</span></td><td><span class="zh">原图画在 LED3（红）下面；照片上写 “S3 red RGB switch”。按图看是串在红色这一路：断开就切断红色。</span><span class="en">Drawn under LED3 (red) on the slide; the photo is labelled “S3 red RGB switch”. As drawn it is in series with the red channel: open it and red is cut.</span></td><td><span class="zh">第 12 页的选色表和这种“断开就灭”的简单模型对不上（原表 F = 关；比如表里要红色时三个开关都是 ON，“RBG circle”那一列红色开关是 F），所以开关到底怎么接、怎么用，原图没有定下来。</span><span class="en">The slide-12 color table doesn&#x27;t fit this simple “open = off” model (F = off in the slide&#x27;s table; for red, the table has all three switches ON; in the “RBG circle” column the red switch is F), so the slides don&#x27;t settle how the switches were wired and used.</span></td></tr>
+<tr><td><span class="zh">模块 5 开关 S1、S2（绿、蓝）</span><span class="en">Module 5 · switches S1, S2 (green, blue)</span></td><td><span class="zh">拨码开关（DIP）：黑色小长方块，上面一排小拨杆。</span><span class="en">DIP switch: a small black block with a row of tiny levers.</span></td><td><span class="zh">照片上写 “S1 S2 green and blue RGB switch”，用来单独开关绿、蓝。</span><span class="en">The photo is labelled “S1 S2 green and blue RGB switch”: they switch green and blue on their own.</span></td><td><span class="zh">原理图没画 S1、S2 接在哪；这里照 switch3 的画法，推断它们串在 LED1、LED2 下面，所以用虚线。断开某一路时，那一级集电极就没有上拉，振荡会停或者变怪——这可能就是第 12 页白色要“先开 R 再关”的原因（推断）。第 12 页的表和简单的串联模型对不上，原图没有定下来。</span><span class="en">The schematic doesn&#x27;t show where S1 and S2 go; following switch3, they&#x27;re drawn in series under LED1 and LED2 (dashed). Opening one removes that stage&#x27;s collector pull-up, so the oscillation can stop or misbehave, which may explain the slide-12 instruction to switch red “ON then OFF” for white (inference). The slide-12 table doesn&#x27;t fit a simple series model; the slides don&#x27;t settle this.</span></td></tr>
+<tr><td><span class="zh">模块 5 R_B 电位器：调频率</span><span class="en">Module 5 · R_B pot: frequency</span></td><td><span class="zh">蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。</span><span class="en">Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo).</span></td><td><span class="zh">原图在红色那一级、Q3 集电极旁边写着 R_B control frequency。</span><span class="en">The slide writes “R_B control frequency” next to Q3&#x27;s collector in the red stage.</span></td><td><span class="zh">原图那一段画得看不清，它到底串在哪没法确定，所以用虚线，按标注位置画在 switch3 和 Q3 集电极之间。如果真是串在 LED3 / 集电极这一路，它主要让红色变暗，并影响 C1 充电充得够不够，从而影响下一步（绿色熄灭那一步）的长短；如果它其实和 R3 串联在基极那一侧，就会直接拉长红色熄灭的那一步，约 (R3 + R_B) × C3 的量级。原图没法确定是哪一种。</span><span class="en">That part of the sketch is unclear, so where R_B really connects can&#x27;t be settled; it&#x27;s dashed and drawn between switch3 and Q3&#x27;s collector, where the label is. If it is in series with LED3 on the collector side, it mainly dims red and changes how fully C1 recharges, which affects the next (green-off) step; if it&#x27;s actually in series with R3 on the base side, it lengthens the red-off step directly, on the order of (R3 + R_B) × C3. The slides don&#x27;t settle which.</span></td></tr>
+</table></div>
+</section>
+<footer><span class="zh">源文件和 PNG 图：</span><span class="en">Source and PNG images: </span><a href="https://github.com/antece1/night-lamp-111a">https://github.com/antece1/night-lamp-111a</a></footer>
+<aside>
+<div class="top"><span class="src" id="psrc"></span><button id="pmin" aria-expanded="true">收起</button></div>
+<div class="pbody">
+<div id="state"><strong><span class="zh">现在的状态</span><span class="en">Current state</span></strong><ul></ul></div>
+<h3 id="pname"></h3>
+<dl>
+<dt><span class="zh">长什么样</span><span class="en">What it looks like</span></dt><dd id="plooks"></dd>
+<dt><span class="zh">在这个电路里干什么</span><span class="en">What it does here</span></dt><dd id="prole"></dd>
+<dt><span class="zh">注意 / 推断</span><span class="en">Notes / inferences</span></dt><dd id="pnote"></dd>
+</dl>
+</div>
+</aside>
+<script>
+const PARTS = {"m1_pt": {"name": ["模块 1 光敏三极管 PT1 · LTR-3208E", "Module 1 phototransistor PT1 · LTR-3208E"], "looks": ["外形像一颗 LED，但是深色塑料壳；只有 2 条腿（C、E），没有基极腿——光就是它的“基极电流”。", "Looks like an LED but with a dark plastic body; only 2 legs (C and E), no base leg: light acts as its base current."], "role": ["把光变成电流：光照越强，C→E 的电流越大。它的 E 直接接第 1 颗管子的基极（node B），所以光电流就是第 1 颗的基极电流。PT1 加第 1 颗相当于一个“光控达林顿”，增益是两颗管子的 β 相乘，所以很灵敏。", "Turns light into current: the more light, the more current flows C→E. Its emitter feeds the base of the 1st transistor directly (node B), so the photocurrent is that transistor's base current. PT1 plus the 1st transistor act like a light-controlled Darlington pair: the gains multiply, so it is very sensitive."], "note": ["LTR-3208E 是为红外设计的（940 nm 标定，深色壳挡掉可见光），对普通室内 LED 灯光不太敏感。展示第 4 页把 Sensitivity 列为难点之一，两者有没有关系是推断；第 14 页又说光敏管电路做起来很直接。", "The LTR-3208E is an infrared part (rated at 940 nm; the dark body blocks visible light), so it responds weakly to ordinary indoor LED lighting. Slide 4 lists sensitivity as a challenge; any link between the two is an inference. Slide 14 calls the phototransistor circuit straightforward."], "src": ["原图 + 推断", "Slides + inference"]}, "m1_r5k": {"name": ["模块 1 上拉电阻 5 kΩ", "Module 1 · 5 kΩ pull-up"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["第 1 颗截止时，电流经它流进第 2 颗的基极，约 (3 − 0.7) / 5 kΩ ≈ 0.46 mA，让第 2 颗饱和；第 1 颗导通时，这个电流被第 1 颗直接导到地，第 2 颗就关了。", "When the 1st transistor is off, current flows through this resistor into the 2nd transistor's base: about (3 − 0.7) V / 5 kΩ ≈ 0.46 mA, enough to saturate it. When the 1st transistor is on, it shunts this current to ground and the 2nd transistor turns off."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m1_q1": {"name": ["模块 1 第 1 颗 · MJE340（NPN）", "Module 1 · 1st transistor · MJE340 (NPN)"], "looks": ["黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。", "Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake."], "role": ["反相器。天亮：光电流流进基极 → 饱和 → 集电极被拉到约 0.1 V → 第 2 颗拿不到基极电流。天暗：没有光电流 → 截止 → 5 kΩ 的电流流进第 2 颗的基极。", "Inverter. Bright: photocurrent flows into its base → it saturates → its collector drops to about 0.1 V → the 2nd transistor gets no base current. Dark: no photocurrent → it turns off → the 5 kΩ current flows into the 2nd transistor's base."], "note": ["原图手写“fkc29 mje340”；fkc29 很可能是管壳上的其他印字（批号之类），型号按 MJE340 处理。第 9 页那句 “low light increases the base current” 指的是第 2 颗：天暗 → 第 1 颗截止 → 5 kΩ 的电流流进第 2 颗的基极。", "The slide is hand-labelled “fkc29 mje340”; “fkc29” is probably another marking on the case (a lot code or similar), so the part is treated as an MJE340. Slide 9's “low light increases the base current” refers to the 2nd transistor: darkness turns the 1st off, so the 5 kΩ current flows into the 2nd one's base."], "src": ["原图 + 推断", "Slides + inference"]}, "m1_q2": {"name": ["模块 1 第 2 颗 · MJE340（NPN）", "Module 1 · 2nd transistor · MJE340 (NPN)"], "looks": ["黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。", "Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake."], "role": ["白灯的低边开关（low-side switch）：白灯接在电源和它的集电极（node A）之间，它导通就把 node A 拉到地，白灯有电流。天暗时导通 → 白灯亮；天亮时截止 → 白灯灭。", "Low-side switch for the white LEDs: the LEDs sit between the supply and its collector (node A). When it conducts, node A is pulled to ground and the LEDs light. Dark → on → LEDs on; bright → off → LEDs off."], "note": ["判断它是否真的饱和：I_B × β 要明显大于 I_C。按 3 V 电源、白灯 V_f ≈ 2.8 V、V_CE(sat) ≈ 0.1 V 算，每颗白灯最多约 (3 − 2.8 − 0.1) / 50 ≈ 2 mA，两颗合计几 mA；5 kΩ 给约 0.46 mA，β 只要 > 10 左右就够。", "To check saturation, I_B × β must be well above I_C. With a 3 V supply, white-LED V_f ≈ 2.8 V and V_CE(sat) ≈ 0.1 V, each LED gets at most about (3 − 2.8 − 0.1) / 50 ≈ 2 mA, a few mA for both; 0.46 mA of base current needs a β of only about 10."], "src": ["原图", "From the slides"]}, "m1_r50": {"name": ["模块 1 限流电阻 50 Ω ×2", "Module 1 · 50 Ω resistors ×2"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["每颗白灯各串一颗，限制电流：I = (V电源 − V_f − V_CE(sat)) / R。", "One in series with each white LED to set its current: I = (V_supply − V_f − V_CE(sat)) / R."], "note": ["白灯 V_f ≈ 2.8–3 V，而电源只有 3 V，余量很小，所以电流对电阻和 V_f 都非常敏感——这很可能就是展示第 14 页写“试电阻来调亮度”是难点的原因（推断）。", "A white LED drops about 2.8–3 V and the supply is only 3 V, so there is very little headroom and the current is very sensitive to R and V_f. That is probably why slide 14 lists “trying out resistors to control brightness” as tricky (inference)."], "src": ["原图 + 推断", "Slides + inference"]}, "m1_led": {"name": ["模块 1 白灯 ×2", "Module 1 · white LEDs ×2"], "looks": ["5 mm 圆头，2 条腿：长腿是 +（阳极），短腿或壳边平的那一侧是 −（阴极）。白光 LED 正向压降约 3 V。", "5 mm round LED with 2 legs: the long leg is + (anode), the short leg or the flat side of the rim is − (cathode). A white LED drops about 3 V."], "role": ["光控的输出。阳极各经 50 Ω 接电源，阴极连在一起，经亮度电位器（推断位置）接到第 2 颗的集电极（node A）；第 2 颗导通（天暗）时亮。", "Output of the light sensor. Anodes go to the supply through 50 Ω each; the cathodes are tied together and go through the brightness pot (position inferred) to the 2nd transistor's collector (node A). They light when the 2nd transistor is on (dark)."], "note": ["", ""], "src": ["原图 + 推断", "Slides + inference"]}, "m1_pot": {"name": ["模块 1 亮度电位器", "Module 1 · brightness pot"], "looks": ["蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。", "Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo)."], "role": ["原图在白灯阴极和 node A 之间的那段线上画了一个记号，引到一个框：“potentiometer to control brightness”。", "The slide marks the wire between the white-LED cathodes and node A and points to a box: “potentiometer to control brightness”."], "note": ["原图没画它两端具体怎么接，所以用虚线，按记号的位置画成串在白灯电流的通路里：阻值调大 → 电流变小 → 白灯变暗。如果真是这样串联，它也会改变模块 3 从 node A 看到的电压（推断）。原图没有定下来。", "The slide doesn't show how its terminals connect, so it is dashed and drawn in series in the LED current path, where the mark is: more resistance → less current → dimmer. If it really is in series there, it also changes the node-A voltage that module 3 sees (inference). The slides don't settle this."], "src": ["推断", "Inference"]}, "m2_pt": {"name": ["模块 2 光敏三极管 PT2 · LTR-3208E", "Module 2 phototransistor PT2 · LTR-3208E"], "looks": ["外形像一颗 LED，但是深色塑料壳；只有 2 条腿（C、E），没有基极腿——光就是它的“基极电流”。", "Looks like an LED but with a dark plastic body; only 2 legs (C and E), no base leg: light acts as its base current."], "role": ["和模块 1 的 PT1 一样：光 → 电流，E 直接接第 1 颗管子（2N2219A）的基极。模块 2 有自己的一颗光敏管（框图第 6 页：两个模块各有一个 PT）。", "Same as PT1: light → current; its emitter feeds the base of the 1st transistor (2N2219A). Module 2 has its own phototransistor (block diagram, slide 6: each module has a PT)."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m2_r5k": {"name": ["模块 2 上拉电阻 5 kΩ", "Module 2 · 5 kΩ pull-up"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["第 1 颗（2N2219A）截止时，它把 PNP 的基极拉到电源电压。PNP 要导通，发射极得比基极高约 0.6 V，但发射极是经红灯和 50 Ω 从同一个电源供电的，到不了这么高，所以 E-B 结反偏，PNP 截止。", "When the 1st transistor (2N2219A) is off, this pulls the PNP's base up to the supply. To conduct, the PNP's emitter would have to sit about 0.6 V above its base, but the emitter is fed from the same supply through a red LED and 50 Ω and can't get that high, so the E-B junction is reverse-biased and the PNP is off."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m2_q3": {"name": ["模块 2 第 1 颗 · 2N2219A（NPN）", "Module 2 · 1st transistor · 2N2219A (NPN)"], "looks": ["银色小金属罐（TO-39），底边有一个小凸舌，凸舌旁边那条腿是发射极 E。2N2219A 和 2N2905A 长得一模一样，只能看印字或用万用表二极管档分。", "Small silver metal can (TO-39) with a little tab on the rim; the leg next to the tab is the emitter E. The 2N2219A and 2N2905A look identical: read the marking or check with a multimeter's diode mode."], "role": ["反相器，和模块 1 的第 1 颗一样：天亮 → 导通 → 集电极约 0.1 V；天暗 → 截止 → 集电极被 5 kΩ 拉到电源电压。", "Inverter, like module 1's 1st transistor: bright → on → collector ≈ 0.1 V; dark → off → the 5 kΩ pulls the collector up to the supply."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m2_q4": {"name": ["模块 2 第 2 颗 · 2N2905A（PNP）", "Module 2 · 2nd transistor · 2N2905A (PNP)"], "looks": ["银色小金属罐（TO-39），底边有一个小凸舌，凸舌旁边那条腿是发射极 E。2N2219A 和 2N2905A 长得一模一样，只能看印字或用万用表二极管档分。", "Small silver metal can (TO-39) with a little tab on the rim; the leg next to the tab is the emitter E. The 2N2219A and 2N2905A look identical: read the marking or check with a multimeter's diode mode."], "role": ["这是模式 2 的关键：PNP 是基极“低”才导通（和 NPN 相反）。天亮：第 1 颗导通把它的基极拉低 → 导通 → 红灯亮。天暗：5 kΩ 把基极拉高 → 截止 → 红灯灭。前级一样，第二颗换成 PNP，模式就反过来。", "The key to Mode 2: a PNP turns on when its base is pulled low (the opposite of an NPN). Bright: the 1st transistor pulls its base low → it conducts → red LEDs on. Dark: the 5 kΩ pulls the base high → off → red LEDs off. Same front end, but a PNP as the second stage reverses the mode."], "note": ["按原图，它的发射极 E 接红灯阴极、集电极 C 接地，是“发射极跟随”的接法：导通时 E 大约比 B 高 0.7 V，所以红灯两端能分到的电压比模块 1 少一些。", "As drawn, its emitter goes to the red LEDs' cathodes and its collector to ground, an emitter follower: when on, E sits about 0.7 V above B, so the red LEDs get a little less voltage than in module 1."], "src": ["原图", "From the slides"]}, "m2_r50": {"name": ["模块 2 限流电阻 50 Ω ×2", "Module 2 · 50 Ω resistors ×2"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["每颗红灯各串一颗，限流。", "One in series with each red LED to limit current."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m2_led": {"name": ["模块 2 红灯 ×2（“BIG RED”）", "Module 2 · red LEDs ×2 (“BIG RED”)"], "looks": ["5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。", "5 mm round red LED; long leg +, short leg −. Drops about 2 V."], "role": ["模式 2 的输出：天亮时亮。框图第 6 页写的 “BIG RED”。", "Mode 2 output: on when it's bright. Labelled “BIG RED” in the slide-6 block diagram."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m2_note": {"name": ["原图上的标注 “LED Delay → To detect motion”", "Slide note “LED Delay → To detect motion”"], "looks": ["（这是原图上的一个手写框，不是元件。）", "(A handwritten note on the slide, not a component.)"], "role": ["原图在红灯阴极和 PNP 发射极之间那段线上（图上 * 处）画了一个箭头，写 “LED Delay”，旁边红字 “To detect motion”。", "The slide draws an arrow at the wire between the red LEDs' cathodes and the PNP's emitter (marked * here), labelled “LED Delay”, with “To detect motion” in red."], "note": ["原图没有画它具体接什么，可能是当时计划把延时或运动检测接到这里（推断）。", "The slide doesn't show what it connects to; perhaps a plan to add the delay or motion detection here (inference)."], "src": ["原图 + 推断", "Slides + inference"]}, "m6_pir": {"name": ["PIR 人体红外感应模块", "PIR motion-sensor module"], "looks": ["一块小电路板，上面一个白色半球（菲涅尔透镜），里面是热释电传感器；一般有 3 根针：VCC、OUT、GND。", "A small circuit board with a white dome (a Fresnel lens) over a pyroelectric sensor; usually 3 pins: VCC, OUT, GND."], "role": ["感应人体（热源）移动：有人动时输出变高，约 3.3 V（展示第 10 页）。它是现成模块，只需要理解它并接进电路（第 14 页）。", "Detects a moving warm body: when someone moves, its output goes high, about 3.3 V (slide 10). It is a ready-made module, so the job was to understand it and wire it in (slide 14)."], "note": ["原图把它画成两端元件：V →（+）PIR（−）→ 白灯 → 地（实线）。实物模块一般有 3 根针，常见的比如 HC-SR501，但原图没写型号；按 3 根针画的接法是推断（虚线）。上电后一般要等几十秒才稳定。第 10 页那张 Arduino 图只是接线示意，原理图里没有 Arduino。", "The slide draws it as a two-terminal part: V → (+)PIR(−) → white LED → ground (solid). Real modules usually have 3 pins (a common one is the HC-SR501, but the slides don't name the model), so the 3-pin wiring is inferred (dashed). These modules usually need tens of seconds to settle after power-up. The Arduino picture on slide 10 is only a wiring illustration; there is no Arduino in the schematic."], "src": ["原图 + 推断", "Slides + inference"]}, "m6_led": {"name": ["模块 6 白灯", "Module 6 · white LED"], "looks": ["5 mm 圆头，2 条腿：长腿是 +（阳极），短腿或壳边平的那一侧是 −（阴极）。白光 LED 正向压降约 3 V。", "5 mm round LED with 2 legs: the long leg is + (anode), the short leg or the flat side of the rim is − (cathode). A white LED drops about 3 V."], "role": ["PIR 的输出直接点亮它：有人动 → 输出 3.3 V → 白灯亮。", "Driven directly by the PIR output: motion → 3.3 V → LED on."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m6_or": {"name": ["“或”逻辑（OR）", "OR logic"], "looks": ["（这是说明框，不是元件。）", "(An explanation box, not a component.)"], "role": ["第 11 页 Dual Sensor Activation：光敏管（光控）或 PIR（运动）任何一个都能触发白灯。", "Slide 11, Dual Sensor Activation: either the phototransistor (light) or the PIR (motion) can trigger the white LED."], "note": ["框图第 6 页把 PIR 连到模块 1 的 “White LED” 框，第 8 页说白灯直接响应传感器触发；模块 6 的原理图则是 PIR 单独驱动一颗白灯。所以是同一颗灯、还是两颗各走各的电流通路，原图没定。", "The slide-6 block diagram connects the PIR to module 1's “White LED” box and slide 8 says the white LED responds directly to the sensor triggers, while module 6's schematic shows the PIR driving its own white LED. Whether it is one lamp or two separate current paths isn't settled by the slides."], "src": ["原图 + 推断", "Slides + inference"]}, "m4_rin": {"name": ["模块 4 输入电阻 R", "Module 4 · input resistor R"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["从 node B 给电容充电、也给后面的三极管供电，同时限制从 node B 抽走的电流（不能把模块 1 第 1 颗的基极电流抢光）。", "Charges the capacitors from node B and feeds the transistor, while limiting the current it draws from node B (so it doesn't steal all of module 1's 1st-transistor base current)."], "note": ["原图没写阻值。", "No value on the slide."], "src": ["原图", "From the slides"]}, "m4_cap": {"name": ["模块 4 极性电容 ×2（并联）", "Module 4 · polarized capacitors ×2 (parallel)"], "looks": ["黑色或蓝色小圆柱，侧面一条浅色带印着“−”；长脚是 +。有极性，接反会漏电甚至鼓包。", "Black or blue cylinder with a light stripe marked “−” down one side; the longer leg is +. Polarized: reversed, it leaks and can bulge."], "role": ["储能、计时。天亮时被充上电；光没了以后，它们经两颗 R 往三极管基极放电，红灯就慢慢变暗。两颗并联 = 容量相加，延时更长。原图：these 2 capacitors and 2 resistors decide LED fading duration。+ 极朝上（接充电的那一侧）。", "Energy storage and timing. They charge while it's bright; when the light goes away they discharge through the two resistors into the transistor's base, so the red LED fades. In parallel the capacitances add, so the delay is longer. Slide: “these 2 capacitors and 2 resistors decide LED fading duration”. + faces up (the charging side)."], "note": ["推断：光没了以后，电容除了经 R R 放电，也可能经输入 R 倒流回模块 1 第 1 颗的基极，让白灯晚一点才亮；天由暗变亮时，电容也要先经 R 充电，红灯不会瞬间全亮。原图没写阻值和容量，没法定量。", "Inference: when the light goes away, the capacitors may also discharge back through the input R into module 1's 1st-transistor base, so the white LEDs could come on a little late; going from dark to bright, they must charge through R first, so the red LED doesn't come on instantly. No values on the slides, so none of this can be quantified."], "src": ["原图 + 推断", "Slides + inference"]}, "m4_rr": {"name": ["模块 4 放电电阻 R + R", "Module 4 · discharge resistors R + R"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["电容经这两颗电阻往三极管基极放电。电阻越大，放电越慢，红灯渐灭越久；也限制基极电流。", "The capacitors discharge through these into the transistor's base. Larger R → slower discharge → longer fade; they also limit the base current."], "note": ["原图没写阻值。", "No value on the slide."], "src": ["原图", "From the slides"]}, "m4_q": {"name": ["模块 4 三极管 Q（NPN）", "Module 4 · transistor Q (NPN)"], "looks": ["原图没写型号。如果和别的模块一样用 MJE340，就是黑色扁平方块、E-C-B。", "Type not given on the slide. If it's an MJE340 like the others: flat black package, E-C-B."], "role": ["下面那颗红灯的开关：基极有电流（电容还有电）就导通，红灯亮；电容放完就截止。", "Switch for the lower red LED: on while its base gets current (the capacitors still hold charge), so the LED is lit; off once they're drained."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m4_led": {"name": ["模块 4 下面那颗红灯", "Module 4 · lower red LED"], "looks": ["5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。", "5 mm round red LED; long leg +, short leg −. Drops about 2 V."], "role": ["天亮时亮；天变暗后不是马上灭，而是随着电容放电慢慢变暗（框图第 6 页：bottom s. Red LED）。", "On when it's bright; when it gets dark it doesn't go out at once but fades as the capacitors discharge (block diagram, slide 6: bottom s. Red LED)."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m4_rl": {"name": ["模块 4 红灯限流电阻 R", "Module 4 · LED resistor R"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["给红灯限流。", "Limits the red LED's current."], "note": ["原图没写阻值。", "No value on the slide."], "src": ["原图", "From the slides"]}, "m3_rb": {"name": ["模块 3 基极电阻 R", "Module 3 · base resistor R"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["把 node A 的电压变成这颗三极管的基极电流，并限制它。", "Turns the node-A voltage into base current for the transistor and limits it."], "note": ["原图没写阻值。", "No value on the slide."], "src": ["原图", "From the slides"]}, "m3_q": {"name": ["模块 3 三极管 Q（NPN）", "Module 3 · transistor Q (NPN)"], "looks": ["原图没写型号。", "Type not given on the slide."], "role": ["反相：node A 低（白灯亮的时候）→ 截止 → 红灯灭；白灯灭的时候，node A 升到约一个 V_BE（≈ 0.6–0.8 V）→ 导通 → 红灯亮。所以这颗红灯总是和白灯反着亮，是一个状态指示灯，直接用模块 1 已经判断好的信号。", "Inverter: node A low (white LEDs on) → off → red LED off; white LEDs off → node A rises to about one V_BE (≈ 0.6–0.8 V) → on → red LED on. So this red LED always does the opposite of the white LEDs: a status indicator that reuses module 1's decision instead of another sensor."], "note": ["推断：天亮时模块 1 第 2 颗截止，node A 只能经白灯那一路被拉上去，所以这颗管子的基极电流要先流过白灯（很小，图上是稀疏的蓝点），白灯此时是“几乎不亮”而不是完全不亮；驱动余量和模块 4 一样小。原图没写电阻值和型号。", "Inference: in bright light module 1's 2nd transistor is off, so node A can only be pulled up through the white LEDs, and this transistor's base current has to flow through them (it's small: the sparse blue dots). The white LEDs are “almost off”, not fully off, and the drive margin is as thin as module 4's. No resistor values or part number on the slide."], "src": ["原图 + 推断", "Slides + inference"]}, "m3_rl": {"name": ["模块 3 红灯限流电阻 R", "Module 3 · LED resistor R"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["给红灯限流。", "Limits the red LED's current."], "note": ["原图没写阻值。", "No value on the slide."], "src": ["原图", "From the slides"]}, "m3_led": {"name": ["模块 3 上面那颗红灯", "Module 3 · upper red LED"], "looks": ["5 mm 圆头红色 LED，长腿 +，短腿 −。正向压降约 2 V。", "5 mm round red LED; long leg +, short leg −. Drops about 2 V."], "role": ["和白灯反着亮：天亮时亮、天暗时灭（框图第 6 页：upper s. Red LED）。", "Does the opposite of the white LEDs: on when bright, off when dark (block diagram, slide 6: upper s. Red LED)."], "note": ["", ""], "src": ["原图", "From the slides"]}, "m5_ra": {"name": ["模块 5 R_A 电位器：调亮度（amplitude）", "Module 5 · R_A pot: brightness (amplitude)"], "looks": ["蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。", "Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo)."], "role": ["串在 +3.3 V 和整个 RGB 电路之间。拧大 → 总电流变小 → 三色一起变暗（原图：R_A control amplitude）。", "In series between +3.3 V and the whole RGB circuit. More resistance → less total current → all three colors dim (slide: “R_A control amplitude”)."], "note": ["因为 R1–R3 也挂在这条线上，R_A 也会稍微改变节奏：亮度和频率不是完全独立的——这正是展示第 14 页说难懂的地方（推断）。", "R1–R3 hang from the same rail, so R_A also shifts the timing a little: brightness and frequency aren't fully independent, which is exactly what slide 14 calls hard to understand (inference)."], "src": ["原图 + 推断", "Slides + inference"]}, "m5_r": {"name": ["模块 5 偏置电阻 20 kΩ ×3（R1–R3）", "Module 5 · 20 kΩ bias resistors ×3 (R1–R3)"], "looks": ["米色或蓝色小圆柱，两头各一条腿，身上有色环表示阻值。没有方向。", "Small beige or blue cylinder with a leg at each end and color bands for the value. No polarity."], "role": ["每一级的基极电阻。某一级被前一级“踢”到 0.6 V 以下截止后，就靠它把基极慢慢充回约 0.6 V，管子重新导通。所以它和电容一起决定每一步多长：R × C 的量级。", "Each stage's base resistor. After the previous stage kicks a base below 0.6 V and turns it off, this resistor slowly charges the base back to about 0.6 V and the transistor turns on again. With the capacitor it sets how long each step lasts: on the order of R × C."], "note": ["教科书的 0.7 × R × C（= RC·ln2）假设集电极摆幅接近整个电源电压；这里集电极的负载只是一颗 LED、电源 3.3 V，摆幅小得多，每一步大约只有 0.2–0.5 × RC，而且三色 LED 的压降不同，三步本来就不完全一样长（推断）。原图没写电容值。", "The textbook 0.7 × R × C (= RC·ln2) assumes the collector swings almost the full supply. Here each collector load is just an LED on 3.3 V, so the swing is much smaller and each step is only about 0.2–0.5 × RC; the three LED colors drop different voltages, so the three steps aren't equal anyway (inference). Capacitor values aren't on the slide."], "src": ["原图 + 推断", "Slides + inference"]}, "m5_c": {"name": ["模块 5 耦合电容 C1–C3（极性电容）", "Module 5 · coupling capacitors C1–C3 (polarized)"], "looks": ["黑色或蓝色小圆柱，侧面一条浅色带印着“−”；长脚是 +。有极性，接反会漏电甚至鼓包。", "Black or blue cylinder with a light stripe marked “−” down one side; the longer leg is +. Polarized: reversed, it leaks and can bulge."], "role": ["把前一级集电极的“突然下降”传到下一级基极，把它踢到 0.6 V 以下（可能略为负）、让它截止。三颗电容把三级连成一个环，这就是振荡的来源。+ 极朝前一级集电极。", "Pass the sudden drop at one stage's collector to the next stage's base, kicking it below 0.6 V (possibly slightly negative) so it turns off. The three capacitors close the three stages into a ring, which is what makes it oscillate. + faces the previous collector."], "note": ["原图第三颗电容也写成 “C1”（笔误），这里改叫 C3。原图没写容量。", "The slide labels the third capacitor “C1” as well (a typo); it is C3 here. No values on the slide."], "src": ["原图", "From the slides"]}, "m5_q": {"name": ["模块 5 三极管 Q1–Q3（MJE340）", "Module 5 · transistors Q1–Q3 (MJE340)"], "looks": ["黑色扁平塑料方块（TO-126），一面有金属片和安装孔，3 条腿。印字面朝自己，从左到右是 E-C-B（第 9 页左上角画的就是它）。常见 TO-92 小管（比如 2N3904）是 E-B-C，顺序不一样，插错脚是常见错误。", "Flat black plastic package (TO-126) with a metal tab and a mounting hole, 3 legs. With the printed face toward you the pins read E-C-B, left to right (the sketch at the top left of slide 9). Many small TO-92 transistors (e.g. the 2N3904) use E-B-C instead, so mixing them up is a common mistake."], "role": ["每一颗是一个开关，同时也是环里的一个反相器。导通时它那一色 LED 亮；被前一级踢到截止时那一色暗。", "Each is a switch and one inverter in the ring. When on, its color is lit; when the previous stage kicks it off, that color goes dark."], "note": ["原图右边手写：transistors are fkc29 mje340（和模块 1 一样）。这里的 Q1–Q3 只指模块 5 的三颗。", "Handwritten on the slide: “transistors are fkc29 mje340” (same as module 1). Q1–Q3 refer only to module 5's three transistors."], "src": ["原图", "From the slides"]}, "m5_led": {"name": ["模块 5 RGB LED（LED1 绿、LED2 蓝、LED3 红）", "Module 5 · RGB LED (LED1 green, LED2 blue, LED3 red)"], "looks": ["一颗雾面白色圆头，4 条腿，里面封着 R、G、B 三颗芯片（原图：LED1,2,3 are one component in physical circuit）。", "One diffused white dome with 4 legs, holding red, green and blue chips (slide: “LED1,2,3 are one component in physical circuit”)."], "role": ["三颗芯片各由一级三极管控制，轮流亮灭就变色；两色同时亮会混出新颜色：红+蓝 = 紫，红+绿 = 黄，三色 = 白（第 11 页）。", "Each chip is driven by one stage, so switching them changes the color; two chips on together mix: red + blue = purple, red + green = yellow, all three = white (slide 11)."], "note": ["共阳（common anode）是推断：原图三颗 LED 的阳极都接在顶上那条线上，最长那条腿应是公共 +。理想的三级环形振荡任何时刻是两色亮、一色暗，三色同时亮（白）需要环停下来；第 11 页写 White (All three ON)，第 12 页的表又不一样，原图没有定下来。页面上的动画演示的是理想的环形振荡（推断）。", "Common anode is an inference: all three anodes go to the top rail, so the longest leg should be the shared +. An ideal three-stage ring always has two colors on and one off; all three on (white) needs the ring to stop. Slide 11 says “White (All three ON)” and the slide-12 table differs again; the slides don't settle this. The page animation shows the ideal ring (inference)."], "src": ["原图 + 推断", "Slides + inference"]}, "m5_s3": {"name": ["模块 5 开关 switch3（红色那一路）", "Module 5 · switch3 (red channel)"], "looks": ["拨码开关（DIP）：黑色小长方块，上面一排小拨杆。", "DIP switch: a small black block with a row of tiny levers."], "role": ["原图画在 LED3（红）下面；照片上写 “S3 red RGB switch”。按图看是串在红色这一路：断开就切断红色。", "Drawn under LED3 (red) on the slide; the photo is labelled “S3 red RGB switch”. As drawn it is in series with the red channel: open it and red is cut."], "note": ["第 12 页的选色表和这种“断开就灭”的简单模型对不上（原表 F = 关；比如表里要红色时三个开关都是 ON，“RBG circle”那一列红色开关是 F），所以开关到底怎么接、怎么用，原图没有定下来。", "The slide-12 color table doesn't fit this simple “open = off” model (F = off in the slide's table; for red, the table has all three switches ON; in the “RBG circle” column the red switch is F), so the slides don't settle how the switches were wired and used."], "src": ["原图 + 推断", "Slides + inference"]}, "m5_s12": {"name": ["模块 5 开关 S1、S2（绿、蓝）", "Module 5 · switches S1, S2 (green, blue)"], "looks": ["拨码开关（DIP）：黑色小长方块，上面一排小拨杆。", "DIP switch: a small black block with a row of tiny levers."], "role": ["照片上写 “S1 S2 green and blue RGB switch”，用来单独开关绿、蓝。", "The photo is labelled “S1 S2 green and blue RGB switch”: they switch green and blue on their own."], "note": ["原理图没画 S1、S2 接在哪；这里照 switch3 的画法，推断它们串在 LED1、LED2 下面，所以用虚线。断开某一路时，那一级集电极就没有上拉，振荡会停或者变怪——这可能就是第 12 页白色要“先开 R 再关”的原因（推断）。第 12 页的表和简单的串联模型对不上，原图没有定下来。", "The schematic doesn't show where S1 and S2 go; following switch3, they're drawn in series under LED1 and LED2 (dashed). Opening one removes that stage's collector pull-up, so the oscillation can stop or misbehave, which may explain the slide-12 instruction to switch red “ON then OFF” for white (inference). The slide-12 table doesn't fit a simple series model; the slides don't settle this."], "src": ["推断", "Inference"]}, "m5_rb": {"name": ["模块 5 R_B 电位器：调频率", "Module 5 · R_B pot: frequency"], "looks": ["蓝色小方块微调电位器，顶上有一个可以用螺丝刀拧的旋钮，3 条腿，中间那条是滑动端（面包板照片里那几个蓝色方块）。", "Small blue square trimmer pot with a screwdriver knob on top and 3 legs; the middle leg is the wiper (the blue squares in the breadboard photo)."], "role": ["原图在红色那一级、Q3 集电极旁边写着 R_B control frequency。", "The slide writes “R_B control frequency” next to Q3's collector in the red stage."], "note": ["原图那一段画得看不清，它到底串在哪没法确定，所以用虚线，按标注位置画在 switch3 和 Q3 集电极之间。如果真是串在 LED3 / 集电极这一路，它主要让红色变暗，并影响 C1 充电充得够不够，从而影响下一步（绿色熄灭那一步）的长短；如果它其实和 R3 串联在基极那一侧，就会直接拉长红色熄灭的那一步，约 (R3 + R_B) × C3 的量级。原图没法确定是哪一种。", "That part of the sketch is unclear, so where R_B really connects can't be settled; it's dashed and drawn between switch3 and Q3's collector, where the label is. If it is in series with LED3 on the collector side, it mainly dims red and changes how fully C1 recharges, which affects the next (green-off) step; if it's actually in series with R3 on the base side, it lengthens the red-off step directly, on the order of (R3 + R_B) × C3. The slides don't settle which."], "src": ["原图 + 推断", "Slides + inference"]}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const TXT = {
+  on:['导通','on'], off:['截止','off'], pton:['有光电流','lit'], ptoff:['无光电流','no light'],
+  pir1:['输出 3.3 V','out 3.3 V'], pir0:['输出 0 V','out 0 V'],
+  hide:['收起','Hide'], show:['展开说明','Show details'], src:['来源：','Source: '],
+  nA1:['≈ 0.7 V（估）','≈ 0.7 V (est.)'], nA0:['≈ 0.1 V','≈ 0.1 V'], nB1:['≈ 0.6–0.7 V','≈ 0.6–0.7 V'], nB0:['≈ 0 V','≈ 0 V']
+};
+const guess = () => (navigator.language||'').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+let lang;
+try { const s = localStorage.getItem('nl111a-lang'); lang = (s==='zh'||s==='en') ? s : guess(); } catch(e) { lang = guess(); }
+const L = a => a[lang==='zh'?0:1];
+let st = {light:'dark', motion:false, playing:true}, step = 0, timer = null, fadeUntil = 0, fadeTimer = null, current = 'm1_pt';
+const FADE_MS = 3000, FADE_IDS = new Set(['m4_led','m4_dis']);
+function setLED(id, on, fade){ $$(`[data-led="${id}"]`).forEach(el=>{ el.classList.toggle('fade', !!fade); el.classList.toggle('on', on); }); }
+function badge(q, on, a='on', b='off'){ $$(`[data-q="${q}"]`).forEach(el=>{ el.textContent = L(TXT[on?a:b]); el.classList.toggle('on',on); el.classList.toggle('off',!on); }); }
+function node(n, k){ $$(`[data-node="${n}"]`).forEach(el=> el.textContent = L(TXT[k])); }
+const isFading = () => st.light==='dark' && Date.now() < fadeUntil;
+function activeNow(){
+  const a = new Set();
+  if (st.light==='bright') ['m1_pt','m1_r5k_q1','m3_base','m2_pt','m2_r5k','m2_pnpb','m2_led','m3_led','m4_charge','m4_led'].forEach(x=>a.add(x));
+  else ['m1_r5k_q2','m1_led'].forEach(x=>a.add(x));
+  if (st.motion) a.add('m6');
+  const dark = step % 3;
+  [1,2,3].forEach(i=>{ if (i-1 !== dark){ a.add('m5_led'+i); a.add('m5_base'+i); } else a.add('m5_rc'+i); });
+  return a;
+}
+function flows(){
+  const active = activeNow(), fading = isFading();
+  $$('.flow').forEach(el=>{
+    const id = el.dataset.flow;
+    if (fading && FADE_IDS.has(id) && !active.has(id)) {
+      if (!el.classList.contains('fadeout')) {     // start the fade once; later re-renders leave it running
+        el.classList.add('on');
+        requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('fadeout')));
+      }
+      return;
+    }
+    el.classList.remove('fadeout');
+    el.classList.toggle('on', active.has(id));
+  });
+}
+function render(){
+  const bright = st.light==='bright', fading = isFading(), Z = lang==='zh';
+  badge('m1_pt', bright, 'pton', 'ptoff'); badge('m2_pt', bright, 'pton', 'ptoff');
+  badge('m1_q1', bright); badge('m1_q2', !bright); setLED('m1w', !bright);
+  badge('m2_q3', bright); badge('m2_q4', bright); setLED('m2r', bright);
+  badge('m3_q', bright); setLED('m3r', bright);
+  badge('m4_q', bright || fading); setLED('m4r', bright, fading);
+  badge('m6_pir', st.motion, 'pir1', 'pir0'); setLED('m6w', st.motion);
+  node('A', bright ? 'nA1' : 'nA0'); node('B', bright ? 'nB1' : 'nB0');
+  rgb(false);
+  flows();
+  const lines = bright ? (Z ? [
+    '光照 → PT1、PT2 有光电流（稀疏蓝点：光电流很小）',
+    '模块 1：第 1 颗导通 → 第 2 颗截止 → 白灯灭',
+    '模块 2：第 1 颗导通 → PNP 基极被拉低 → PNP 导通 → 红灯亮',
+    '模块 3：node A 升到约 0.7 V（估计；电流经白灯过来）→ 上面那颗红灯亮',
+    '模块 4：电容已充好；node B 经 R 给 Q 供电 → 下面那颗红灯亮'] : [
+    'Light → PT1 and PT2 conduct (sparse dots: the photocurrent is small)',
+    'Module 1: 1st on → 2nd off → white LEDs off',
+    'Module 2: 1st on → PNP base pulled low → PNP on → red LEDs on',
+    'Module 3: node A rises to ≈ 0.7 V (estimate; fed through the white LEDs) → upper red LED on',
+    'Module 4: C is charged; node B feeds Q through R → lower red LED on'])
+  : (Z ? [
+    '没光 → PT1、PT2 没有光电流',
+    '模块 1：第 1 颗截止 → 5 kΩ 的电流流进第 2 颗 → 白灯亮（模块 4 的电容可能让它晚一点，推断）',
+    '模块 2：第 1 颗截止 → PNP 基极被拉高 → 红灯灭',
+    '模块 3：node A ≈ 0.1 V → 上面那颗红灯灭',
+    fading ? '模块 4：电容放电进 Q 的基极 → 下面那颗红灯慢慢变暗（时长只是示意）' : '模块 4：电容放完了 → 下面那颗红灯灭'] : [
+    'No light → PT1 and PT2 carry no photocurrent',
+    'Module 1: 1st off → 5 kΩ current into the 2nd → white LEDs on (module 4\'s capacitors may delay this; inference)',
+    'Module 2: 1st off → PNP base pulled high → red LEDs off',
+    'Module 3: node A ≈ 0.1 V → upper red LED off',
+    fading ? 'Module 4: C discharges into Q\'s base → lower red LED fades (timing is illustrative)' : 'Module 4: C is drained → lower red LED off']);
+  lines.push(st.motion ? (Z?'模块 6：有人动 → PIR 输出 3.3 V → 白灯亮（或逻辑）':'Module 6: motion → PIR outputs 3.3 V → white LED on (OR logic)')
+                       : (Z?'模块 6：没人动 → PIR 的白灯灭':'Module 6: no motion → PIR LED off'));
+  const names = Z ? ['绿','蓝','红'] : ['green','blue','red'], d = step % 3;
+  lines.push(st.playing
+    ? (Z?`模块 5（独立）：理想的环形振荡，两色亮一色暗；现在${names[d]}色那一级截止，它的 20 kΩ 正经电容给基极充电（稀疏蓝点）`
+        :`Module 5 (independent): ideal ring, two colors on and one off; now the ${names[d]} stage is off and its 20 kΩ is recharging its base through the capacitor (sparse dots)`)
+    : (Z?`模块 5：动画暂停在这一步（${names[d]}色那一级截止）；真实电路会一直振荡`
+        :`Module 5: animation paused at this step (${names[d]} stage off); the real circuit keeps oscillating`));
+  $('#state ul').innerHTML = lines.map(x=>`<li>${x}</li>`).join('');
+}
+function rgb(withFlows=true){
+  const dark = step % 3;
+  ['m5g','m5b','m5r'].forEach((id,i)=>setLED(id, i!==dark));
+  ['m5q1','m5q2','m5q3'].forEach((q,i)=>badge(q, i!==dark));
+  if (withFlows) render();
+}
+function setRGB(on){ st.playing = on; clearInterval(timer); if(on) timer=setInterval(()=>{ step++; rgb(); }, 1400); }
+function setLang(l){
+  lang = l;
+  const h = document.documentElement;
+  h.lang = l==='zh' ? 'zh-CN' : 'en';
+  h.classList.toggle('lang-zh', l==='zh'); h.classList.toggle('lang-en', l==='en');
+  try { localStorage.setItem('nl111a-lang', l); } catch(e) {}
+  $$('[data-k="lang"]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===l)));
+  document.title = l==='zh' ? '111A 小夜灯电路图' : '111A Night Lamp Schematic';
+  render(); show(current, true);
+  $('#pmin').textContent = L($('aside').classList.contains('min') ? TXT.show : TXT.hide);
+}
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.k, v=b.dataset.v;
+  if (k==='lang') return setLang(v);
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+  if (k==='light') {
+    if (st.light==='bright' && v==='dark') {
+      fadeUntil = Date.now() + FADE_MS;
+      clearTimeout(fadeTimer); fadeTimer = setTimeout(render, FADE_MS + 100);
+    }
+    st.light = v;
+  }
+  if (k==='motion') st.motion = v==='1';
+  if (k==='rgb') setRGB(v==='1');
+  if (k==='flow') document.documentElement.classList.toggle('noflow', v==='0');
+  render();
+}));
+function show(id, quiet){
+  const p = PARTS[id]; if(!p) return; current = id;
+  $$('.part').forEach(g=>g.classList.toggle('sel', g.dataset.id===id));
+  $('#pname').textContent = L(p.name);
+  $('#psrc').textContent = L(TXT.src) + L(p.src);
+  $('#plooks').textContent = L(p.looks);
+  $('#prole').textContent = L(p.role);
+  $('#pnote').textContent = L(p.note) || '—';
+  if (!quiet && $('aside').classList.contains('min')) toggle();
+}
+function toggle(){
+  const a = $('aside'), b = $('#pmin');
+  a.classList.toggle('min');
+  const min = a.classList.contains('min');
+  b.textContent = L(min ? TXT.show : TXT.hide);
+  b.setAttribute('aria-expanded', String(!min));
+}
+$('#pmin').addEventListener('click', toggle);
+$$('.part').forEach(g=>{
+  g.addEventListener('click',()=>show(g.dataset.id));
+  g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(g.dataset.id); } });
+});
+if (window.innerWidth < 1500) toggle();   // start collapsed unless there is room beside the figures
+setRGB(true); setLang(lang);
+</script>
+</body></html>
